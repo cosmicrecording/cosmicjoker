@@ -16,21 +16,21 @@ body {
 }
 
 /* PAGE WIDTH AND LOGO SETTINGS
-   Centers the header and panel together.
-   Logo width controls the image size. Logo drop controls how far
-   the image extends below the header and onto the white panel. */
+   Max-width sets the widest the header and panel can get.
+   The last value in logo-width caps the size of the Joker.
+   Logo-drop sets how far the image hangs below the header. */
 .page-layout {
-    --logo-width: clamp(190px, 24vw, 285px);
+    --logo-width: clamp(190px, 25vw, 295px);
     --logo-drop: calc(var(--logo-width) * 0.27);
 
     width: calc(100% - 48px);
-    max-width: 960px;
+    max-width: 930px;
     margin: 24px auto 48px;
 }
 
 /* TOP HEADER
-   Lines up the menu just above the white panel.
-   The small bottom margin leaves a strip of sky below the links. */
+   Lines the menu up just above the panel.
+   The bottom margin leaves a small strip of sky below the links. */
 .studio-header {
     display: flex;
     align-items: flex-end;
@@ -38,9 +38,8 @@ body {
 }
 
 /* JOKER LOGO
-   The negative bottom margin lets the Joker dip onto the panel.
-   Z-index keeps the artwork above the white. Moving the image left
-   compensates for the transparent margin built into the PNG. */
+   The negative bottom margin lets the Joker overlap the panel.
+   Moving the image left accounts for the transparent space in the PNG. */
 .studio-logo-link {
     position: relative;
     z-index: 1;
@@ -58,8 +57,8 @@ body {
 }
 
 /* TOP DIRECTORY
-   Pulls the menu into the space beside the visible Joker.
-   The negative margin moves it left, and gap sets the space between links. */
+   The negative left margin brings Home closer to the visible Joker.
+   Gap sets the distance between menu links. */
 .directory-bar {
     position: relative;
     z-index: 2;
@@ -84,8 +83,8 @@ body {
 }
 
 /* CURRENT HOME LINK
-   Centers Home inside the hand-drawn frame.
-   The black fill keeps background speckles away from the label. */
+   Centers Home inside its hand-drawn frame.
+   The black fill keeps speckles away from the label. */
 .directory-bar .constellation-link {
     position: relative;
     display: grid;
@@ -99,7 +98,7 @@ body {
 
 /* HAND-DRAWN HOME BORDER
    Draws the frame in white ink. Stroke-dasharray gives the line
-   its uneven dashes, and round ends soften the marks. */
+   its uneven dash lengths, and rounded ends soften the marks. */
 .home-outline {
     position: absolute;
     inset: 0;
@@ -124,7 +123,7 @@ body {
 
 /* HOVER AND KEYBOARD FOCUS
    Underlines other links on hover.
-   A white outline shows which link you've reached with the Tab key. */
+   A white outline marks the link you've reached with the Tab key. */
 .directory-bar a:hover:not([aria-current="page"]) {
     text-decoration: underline;
 }
@@ -136,8 +135,8 @@ body {
 }
 
 /* WHITE CONTENT PANEL
-   Leaves extra room at the top so future photos or text
-   won't run underneath the overlapping Joker. */
+   Adds extra room at the top so photos and text clear the Joker.
+   Min-height sets the panel's starting height. */
 .page-panel {
     box-sizing: border-box;
     min-height: 340px;
@@ -169,7 +168,7 @@ body {
 }
 
 /* SMALL SCREENS
-   Shrinks the Joker while keeping it beside the wrapping menu. */
+   Uses a smaller Joker and tighter gaps so the menu can wrap beside it. */
 @media (max-width: 600px) {
     .page-layout {
         --logo-width: clamp(140px, 34vw, 185px);
