@@ -1,5 +1,5 @@
 /* WEB FONT
-   Loads Bricolage Grotesque for headings inside the white panel. */
+   Loads Bricolage Grotesque for the heading above the white panel. */
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&display=swap");
 
 /* NIGHT SKY BACKGROUND
@@ -19,30 +19,36 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* SHARED PAGE WIDTH
-   Gives the header and the layout below it the same left edge.
-   The 40px leaves a 20px margin on each side of narrow screens. */
-.studio-header,
+/* TWO-COLUMN PAGE LAYOUT
+   Gives the logo and directory one column and the main content the rest.
+   Align-items start makes both columns begin at the same height.
+   The 32px top margin sets how high the whole layout sits on the page. */
 .page-layout {
+    display: grid;
+    grid-template-columns: clamp(190px, 23vw, 290px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(20px, 4vw, 48px);
     width: calc(100% - 40px);
     max-width: 1140px;
-    margin-inline: auto;
+    margin: 32px auto 48px;
 }
 
-/* STUDIO HEADER
-   The top margin gives the Joker room above it.
-   The bottom margin sets the gap before the directory and panel. */
-.studio-header {
-    margin-top: 24px;
-    margin-bottom: 16px;
+/* LEFT COLUMN
+   Stacks the Joker above the directory.
+   Gap sets the distance between the image and the first link. */
+.studio-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 /* JOKER LOGO
-   Makes the logo itself a home link.
-   The last value in clamp caps its width at 290px. */
+   Lets the logo fill the left column up to 290px.
+   Height auto preserves the image's proportions. */
 .studio-logo-link {
     display: block;
-    width: clamp(180px, 32vw, 290px);
+    width: 100%;
+    max-width: 290px;
 }
 
 .studio-logo {
@@ -51,29 +57,19 @@ body {
     height: auto;
 }
 
-/* TWO-COLUMN PAGE LAYOUT
-   Gives the directory a 140px column and the panel the remaining room.
-   Gap sets the distance between the two columns. */
-.page-layout {
-    display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(20px, 4vw, 40px);
-    margin-bottom: 48px;
-}
-
 /* SIDE DIRECTORY
-   Stacks the links directly below the logo.
-   Gap controls the space between links. */
+   Stacks the links and centers the group beneath the Joker.
+   Align-items flex-start keeps the links aligned with each other. */
 .directory-bar {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    align-self: center;
     gap: 6px;
 }
 
 /* DIRECTORY LINKS
-   Sets the labels in cream and leaves room around them to click or tap. */
+   Sets the labels in cream and gives each link room to click or tap. */
 .directory-bar a {
     padding: 10px 17px;
     color: #f7f3e8;
@@ -136,6 +132,18 @@ body {
     outline-offset: 3px;
 }
 
+/* PAGE HEADING
+   Puts the title on the black background above the panel.
+   The 16px bottom margin gives it room before the border. */
+.page-title {
+    margin: 0 0 16px;
+    color: #f7f3e8;
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
 /* SHARED PAGE PANEL
    Sets the white content area, inner spacing, and thin gold border. */
 .page-panel {
@@ -147,27 +155,24 @@ body {
     border: 2px solid #bca16b;
 }
 
-/* PAGE TITLE
-   Uses Bricolage Grotesque for the heading inside the white panel. */
-.page-title {
-    margin: 0 0 20px;
-    font-family: "Bricolage Grotesque", Arial, sans-serif;
-    font-size: clamp(26px, 4vw, 36px);
-    font-weight: 700;
-    line-height: 1.15;
-}
-
 /* SMALL SCREENS
-   Puts the directory above the white panel and lets the links wrap. */
+   Stacks both columns and lets the directory links wrap beneath the logo.
+   The smaller logo cap keeps the content closer to the top on phones. */
 @media (max-width: 640px) {
     .page-layout {
         grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
+        gap: 24px;
+        margin-top: 20px;
+    }
+
+    .studio-logo-link {
+        max-width: 210px;
     }
 
     .directory-bar {
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
+        align-self: flex-start;
     }
 }
