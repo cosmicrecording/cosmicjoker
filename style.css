@@ -1,12 +1,12 @@
 /* PAGE COLORS, FONT, AND GRAIN
    Sets the dark pine background and uses Arial throughout the site.
-   The long background-image line draws a small repeating grain tile.
-   Change opacity='.24' inside that line to '.35' for stronger grain
-   or '.12' for a subtler effect. */
+   The long background-image line draws the repeating grain.
+   To dial the grain back, change opacity='.62' to '.45' in that line.
+   A lower baseFrequency makes the grain coarser. */
 body {
     margin: 0;
     background-color: #20352b;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.24'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.62'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-blend-mode: soft-light;
     color: #f7f3e8;
@@ -28,7 +28,7 @@ body {
 
 /* JOKER LOGO
    Order moves the logo to the left of the name boxes.
-   Its width scales with the screen up to 210px.
+   The last clamp value sets the maximum width.
    Height auto keeps the artwork in proportion. */
 .studio-logo {
     order: -1;
@@ -40,7 +40,7 @@ body {
 
 /* NAME STACK
    Puts Jack Carek below Cosmic Joker and aligns the left edges.
-   Gap controls the vertical space between the boxes. */
+   Gap sets the vertical space between the boxes. */
 .name-stack {
     display: flex;
     flex-direction: column;
@@ -49,8 +49,8 @@ body {
 }
 
 /* SHARED NAME BOX STYLES
-   Gives both names a white box and dark green text.
-   Margin zero removes the browser's default spacing around each name. */
+   Gives both names a white background and dark green text.
+   Margin zero removes the browser's default spacing around the names. */
 .studio-name,
 .engineer-name {
     margin: 0;
@@ -61,7 +61,7 @@ body {
 
 /* STUDIO NAME
    Makes Cosmic Joker the larger, bolder name.
-   Padding adds breathing room inside its white box. */
+   Padding adds room inside the box. */
 .studio-name {
     padding: 8px 14px;
     font-size: clamp(22px, 5vw, 48px);
