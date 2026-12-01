@@ -2,33 +2,32 @@
 <html lang="en">
 <head>
     <!-- PAGE SETUP
-         Names the browser tab and lets the layout fit phone screens. -->
+         Names the browser tab and fits the page to phone screens. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Equipment | Cosmic Joker</title>
 
     <!-- SHARED ASSETS
-         A leading slash loads these files from the top level of the site. -->
+         Loads the eyes favicon and the stylesheet from the site root. -->
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <!-- PAGE LAYOUT
-         Gives the header and white panel the same outer edges. -->
+         Lines up the header with the white content panel. -->
     <div class="page-layout">
         <header class="studio-header">
             <!-- JOKER LOGO
-                 Links back to Home. CSS lets the Joker overlap the white panel. -->
+                 Clicking the Joker takes visitors back to Home. -->
             <a class="studio-logo-link" href="/" aria-label="Cosmic Joker home">
-                <img
-                    class="studio-logo"
-                    src="/images/logos/cosmic-joker-logo.png"
-                    alt="Cosmic Joker illustrated logo"
-                    width="185">
+                <img class="studio-logo"
+                     src="/images/logos/cosmic-joker-logo.png"
+                     alt="Cosmic Joker illustrated logo"
+                     width="185">
             </a>
 
             <!-- DIRECTORY
-                 Aria-current marks Equipment as the page you're viewing. -->
+                 Aria-current identifies Equipment as the selected page. -->
             <nav class="directory-bar" aria-label="Main navigation">
                 <a href="/">Home</a>
                 <a href="/recordings/">Recordings</a>
@@ -36,9 +35,8 @@
                 <a class="constellation-link" href="/equipment/" aria-current="page">
                     <span>Equipment</span>
 
-                    <!-- EQUIPMENT OUTLINE
-                         Draws the white dashed loop and four stars.
-                         The shared stylesheet makes the stars twinkle. -->
+                    <!-- ACTIVE LINK OUTLINE
+                         Draws the dashed loop and its four twinkling stars. -->
                     <svg class="home-outline" viewBox="0 0 112 48"
                          aria-hidden="true" focusable="false">
                         <path class="home-loop"
@@ -54,12 +52,12 @@
                     </svg>
                 </a>
 
-                <a href="/contact/">Contact</a>
+                <a href="/about/">About</a>
             </nav>
         </header>
 
         <!-- WHITE CONTENT PANEL
-             Add your gear list and close-up photos inside this area later. -->
+             Your gear list and close-up photos will go here. -->
         <main class="page-panel" aria-label="Equipment">
             <!-- Equipment content goes here. -->
         </main>
