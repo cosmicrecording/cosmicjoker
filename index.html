@@ -8,17 +8,16 @@
     <title>Cosmic Joker</title>
 
     <!-- BROWSER TAB ICON
-         Loads the eyes-only image beside the page title. -->
+         Loads the Joker's eyes beside the page title. -->
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
 
     <!-- SHARED STYLESHEET
-         Loads the colors, grain, layout, and directory bar styles. -->
+         Loads the colors, film grain, and page layout. -->
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <!-- STUDIO HEADER
-         Holds the studio name, engineer name, and full Joker logo.
-         The stylesheet places the logo to the left of the names. -->
+         Holds the full Joker logo and the two name boxes. -->
     <header class="studio-header">
         <div class="name-stack">
             <h1 class="studio-name">Cosmic Joker</h1>
@@ -32,21 +31,26 @@
             width="200">
     </header>
 
-    <!-- DIRECTORY BAR
-         Links to the main pages. When you reuse this bar on another
-         page, move aria-current="page" to that page's link. -->
-    <nav class="directory-bar" aria-label="Main navigation">
-        <a href="/" aria-current="page">Home</a>
-        <a href="/recording/">Recordings</a>
-        <a href="/equipment/">Equipment</a>
-        <a href="/contact/">Contact</a>
-    </nav>
+    <!-- PAGE LAYOUT
+         Groups the directory and white panel so CSS can put them side by side. -->
+    <div class="page-layout">
 
-    <!-- PAGE CONTENT
-         Everything inside <main> appears in the white panel.
-         Change the heading and content for each page. -->
-    <main class="page-panel">
-        <h2 class="page-title">Cosmic Joker</h2>
-    </main>
+        <!-- DIRECTORY
+             Links to the main pages. On each page, move aria-current="page"
+             to the link that should have the gold underline. -->
+        <nav class="directory-bar" aria-label="Main navigation">
+            <a href="/" aria-current="page">Home</a>
+            <a href="/recording/">Recordings</a>
+            <a href="/equipment/">Equipment</a>
+            <a href="/contact/">Contact</a>
+        </nav>
+
+        <!-- PAGE CONTENT
+             Everything inside <main> appears in the white panel. -->
+        <main class="page-panel">
+            <h2 class="page-title">Cosmic Joker</h2>
+        </main>
+
+    </div>
 </body>
 </html>
