@@ -1,1 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- PAGE SETUP
+         Names the browser tab and lets the layout fit phone screens. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Equipment | Cosmic Joker</title>
 
+    <!-- SHARED ASSETS
+         A leading slash loads these files from the top level of the site. -->
+    <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- PAGE LAYOUT
+         Gives the header and white panel the same outer edges. -->
+    <div class="page-layout">
+        <header class="studio-header">
+            <!-- JOKER LOGO
+                 Links back to Home. CSS lets the Joker overlap the white panel. -->
+            <a class="studio-logo-link" href="/" aria-label="Cosmic Joker home">
+                <img
+                    class="studio-logo"
+                    src="/images/logos/cosmic-joker-logo.png"
+                    alt="Cosmic Joker illustrated logo"
+                    width="185">
+            </a>
+
+            <!-- DIRECTORY
+                 Aria-current marks Equipment as the page you're viewing. -->
+            <nav class="directory-bar" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/recordings/">Recordings</a>
+
+                <a class="constellation-link" href="/equipment/" aria-current="page">
+                    <span>Equipment</span>
+
+                    <!-- EQUIPMENT OUTLINE
+                         Draws the white dashed loop and four stars.
+                         The shared stylesheet makes the stars twinkle. -->
+                    <svg class="home-outline" viewBox="0 0 112 48"
+                         aria-hidden="true" focusable="false">
+                        <path class="home-loop"
+                              d="M10 9 Q30 5 51 8 T101 8
+                                 Q106 23 101 40 Q79 44 58 41
+                                 T10 40 Q6 27 10 9 Z" />
+                        <g class="home-sparks">
+                            <path d="M9 2 L11 15 M3 10 L17 7 M5 5 L14 13" />
+                            <path d="M102 3 L100 14 M96 7 L107 10 M98 12 L105 5" />
+                            <path d="M9 34 L11 46 M4 40 L16 39 M6 36 L14 44" />
+                            <path d="M101 33 L100 47 M94 41 L108 39 M96 36 L105 44" />
+                        </g>
+                    </svg>
+                </a>
+
+                <a href="/contact/">Contact</a>
+            </nav>
+        </header>
+
+        <!-- WHITE CONTENT PANEL
+             Add your gear list and close-up photos inside this area later. -->
+        <main class="page-panel" aria-label="Equipment">
+            <!-- Equipment content goes here. -->
+        </main>
+    </div>
+</body>
+</html>
