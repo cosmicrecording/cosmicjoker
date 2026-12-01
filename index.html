@@ -8,11 +8,11 @@
     <title>Cosmic Joker</title>
 
     <!-- BROWSER TAB ICON
-         Loads the Joker's eyes beside the page title. -->
+         Shows the Joker's eyes beside the page title. -->
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
 
     <!-- SHARED STYLESHEET
-         Loads the fonts, green grain, and directory layout. -->
+         Loads the fonts, green grain, and playing-card styles. -->
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -36,16 +36,20 @@
     <div class="page-layout">
 
         <!-- DIRECTORY
-             On each page, move aria-current="page" and the four ball spans
-             to that page's link. The ball numbers are decorative, so screen
-             readers announce only the link name and whether it's current. -->
+             Aria-current tells browsers that Home is the current page.
+             The A and hearts are decorative. Screen readers hear Home. -->
         <nav class="directory-bar" aria-label="Main navigation">
-            <a href="/" aria-current="page">
-                Home
-                <span class="pool-ball pool-ball-1" aria-hidden="true">1</span>
-                <span class="pool-ball pool-ball-2" aria-hidden="true">2</span>
-                <span class="pool-ball pool-ball-11" aria-hidden="true">11</span>
-                <span class="pool-ball pool-ball-8" aria-hidden="true">8</span>
+            <a class="home-card" href="/" aria-current="page">
+                <span class="card-corner card-corner-top" aria-hidden="true">
+                    A<span>♥</span>
+                </span>
+
+                <span class="card-label">Home</span>
+                <span class="card-heart" aria-hidden="true">♥</span>
+
+                <span class="card-corner card-corner-bottom" aria-hidden="true">
+                    A<span>♥</span>
+                </span>
             </a>
             <a href="/recording/">Recordings</a>
             <a href="/equipment/">Equipment</a>
