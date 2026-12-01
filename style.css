@@ -16,7 +16,7 @@ body {
 }
 
 /* PAGE WIDTH AND LOGO SETTINGS
-   Max-width sets how wide the header and white panel can get.
+   Max-width sets how wide the header and panel can get.
    Logo-width sets the Joker's size. Logo-drop controls the overlap. */
 .page-layout {
     --logo-width: clamp(190px, 25vw, 295px);
@@ -56,7 +56,7 @@ body {
 }
 
 /* TOP DIRECTORY
-   The left margin pulls the menu toward the visible Joker.
+   The left margin pulls the menu toward the Joker.
    Gap sets the distance between the links. */
 .directory-bar {
     position: relative;
@@ -83,7 +83,7 @@ body {
 
 /* CURRENT HOME LINK
    Centers Home inside its hand-drawn frame.
-   The black fill keeps background speckles away from the lettering. */
+   The black fill keeps background speckles away from the label. */
 .directory-bar .constellation-link {
     position: relative;
     display: grid;
@@ -96,9 +96,16 @@ body {
 }
 
 /* HAND-DRAWN HOME BORDER
-   Draws the frame in white ink. Stroke-dasharray gives the loop
-   its uneven dashes, and rounded ends soften the marks. */
+   Fits the drawing around the label. Stroke-dasharray gives both
+   the white loop and the colored trail the same uneven dash lengths.
+   Change 8s to slow or speed up the entire animation together. */
 .home-outline {
+    --orbit-time: 8s;
+    --star-gold: #f5ca62;
+    --star-blue: #82b8e0;
+    --star-ivory: #fff0cc;
+    --star-coral: #ed8278;
+
     position: absolute;
     inset: 0;
     width: 100%;
@@ -110,62 +117,120 @@ body {
     pointer-events: none;
 }
 
+.home-loop,
+.home-color-trail {
+    stroke-dasharray: 4 3 2 3 5 4;
+}
+
 .home-loop {
     stroke-width: 1.2;
-    stroke-dasharray: 4 3 2 3 5 4;
     opacity: 0.78;
 }
 
+/* MOVING COLOR WINDOW
+   Reveals the colored dashes along 13 percent of the outline at once.
+   The window travels one full lap, starting at the top-left star. */
+.home-trail-window {
+    stroke: #ffffff;
+    stroke-width: 4;
+    stroke-dasharray: 13 87;
+    animation: home-trail-travel var(--orbit-time) linear infinite;
+}
+
+@keyframes home-trail-travel {
+    from {
+        stroke-dashoffset: 13;
+    }
+
+    to {
+        stroke-dashoffset: -87;
+    }
+}
+
+/* TRAIL COLORS
+   Blends to the next color as the trail travels between corners.
+   The percentages match where the trail reaches each star. */
+.home-color-trail {
+    stroke-width: 1.8;
+    animation: home-trail-color var(--orbit-time) linear infinite;
+}
+
+@keyframes home-trail-color {
+    0%,
+    100% {
+        stroke: var(--star-gold);
+    }
+
+    37% {
+        stroke: var(--star-blue);
+    }
+
+    50% {
+        stroke: var(--star-ivory);
+    }
+
+    87% {
+        stroke: var(--star-coral);
+    }
+}
+
+/* CORNER STARS
+   Each star uses the same clock as the trail. Its delay lines up
+   the brightest moment with the trail arriving at that corner. */
 .home-sparks {
     stroke-width: 1.55;
 }
 
-/* TWINKLING CORNER STARS
-   Each star goes from soft white to its assigned color and back.
-   The delays spread the twinkles around the frame.
-   Increase 6s to slow the whole sequence down. */
 .home-sparks path {
-    animation: home-star-twinkle 6s ease-in-out infinite;
+    animation: home-star-light var(--orbit-time) linear infinite;
+    animation-delay: calc(var(--orbit-time) * var(--star-phase));
 }
 
 .home-sparks path:nth-child(1) {
-    --star-color: #f5ca62;
+    --star-color: var(--star-gold);
+    --star-phase: 0;
 }
 
 .home-sparks path:nth-child(2) {
-    --star-color: #82b8e0;
-    animation-delay: -4.5s;
+    --star-color: var(--star-blue);
+    --star-phase: -0.63;
 }
 
 .home-sparks path:nth-child(3) {
-    --star-color: #ed8278;
-    animation-delay: -3s;
+    --star-color: var(--star-coral);
+    --star-phase: -0.13;
 }
 
 .home-sparks path:nth-child(4) {
-    --star-color: #fff0cc;
-    animation-delay: -1.5s;
+    --star-color: var(--star-ivory);
+    --star-phase: -0.50;
 }
 
-@keyframes home-star-twinkle {
+@keyframes home-star-light {
     0%,
-    24%,
     100% {
-        stroke: #ffffff;
-        opacity: 0.75;
+        stroke: var(--star-color);
+        stroke-width: 2.15;
     }
 
-    12% {
-        stroke: var(--star-color);
-        opacity: 1;
+    8%,
+    96% {
+        stroke: #ffffff;
+        stroke-width: 1.55;
     }
 }
 
 /* REDUCED MOTION
-   Keeps the stars steady for visitors who prefer less animation. */
+   Shows the steady hand-drawn outline when visitors ask for less motion. */
 @media (prefers-reduced-motion: reduce) {
+    .home-trail-window,
+    .home-color-trail,
     .home-sparks path {
         animation: none;
+    }
+
+    .home-color-trail {
+        display: none;
     }
 }
 
