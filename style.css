@@ -1,20 +1,26 @@
-/* PAGE COLORS, FONT, AND FILM GRAIN
-   Sets the dark pine background and uses Arial across the site.
-   The long background-image line draws the grain.
-   For softer grain, change opacity='.48' to '.35' in that line. */
+/* NIGHT SKY BACKGROUND
+   Sets the near-black background and draws five layers of tiny dots.
+   Each layer repeats at a different size, so the dots rarely line up.
+   Lower the numbers after the slash in rgb() to dim the stars. */
 body {
+    min-height: 100vh;
     margin: 0;
-    background-color: #20352b;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.48'/%3E%3C/svg%3E");
+    background-color: #0b0c0c;
+    background-image:
+        radial-gradient(circle at 17px 28px, rgb(255 255 255 / 24%) 0.55px, transparent 1px),
+        radial-gradient(circle at 51px 12px, rgb(255 255 255 / 17%) 0.5px, transparent 0.95px),
+        radial-gradient(circle at 92px 64px, rgb(255 255 255 / 32%) 0.65px, transparent 1.15px),
+        radial-gradient(circle at 43px 113px, rgb(255 255 255 / 45%) 0.75px, transparent 1.35px),
+        radial-gradient(circle at 181px 72px, rgb(255 255 255 / 70%) 0.85px, transparent 1.5px);
+    background-size: 61px 67px, 79px 89px, 127px 109px, 173px 149px, 271px 227px;
     background-repeat: repeat;
-    background-blend-mode: soft-light;
     color: #f7f3e8;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 /* HEADER LAYOUT
-   Places the logo and name boxes side by side near the left edge.
-   The bottom margin leaves 24px between the header and the layout below. */
+   Places the Joker and name boxes side by side near the left edge.
+   The last margin value before zero sets the space below the header. */
 .studio-header {
     display: flex;
     align-items: center;
@@ -25,8 +31,8 @@ body {
 }
 
 /* JOKER LOGO
-   Order puts the logo on the left. The last clamp value sets
-   its maximum width. Height auto keeps the artwork in proportion. */
+   Order puts the Joker on the left. The last clamp value caps its width.
+   Height auto keeps the image in proportion. */
 .studio-logo {
     order: -1;
     display: block;
@@ -36,8 +42,8 @@ body {
 }
 
 /* NAME STACK
-   Places Jack Carek below Cosmic Joker and lines up their left edges.
-   Gap sets the vertical space between the boxes. */
+   Puts Jack Carek below Cosmic Joker and lines up the boxes.
+   Gap sets the space between them. */
 .name-stack {
     display: flex;
     flex-direction: column;
@@ -46,8 +52,8 @@ body {
 }
 
 /* SHARED NAME BOXES
-   Gives both names white backgrounds and dark green text.
-   Margin zero removes the browser's default space around each name. */
+   Gives both names a white box and dark green lettering.
+   Margin zero removes the browser's default spacing around the names. */
 .studio-name,
 .engineer-name {
     margin: 0;
@@ -57,7 +63,8 @@ body {
 }
 
 /* STUDIO NAME
-   Sets the larger, bold name and the space inside its box. */
+   Makes Cosmic Joker the larger, bolder name.
+   Padding adds space between the lettering and the box edges. */
 .studio-name {
     padding: 8px 14px;
     font-size: clamp(22px, 5vw, 48px);
@@ -65,15 +72,16 @@ body {
 }
 
 /* ENGINEER NAME
-   Sets the smaller name. The last clamp value caps its font size. */
+   Sets the size of the smaller Jack Carek box.
+   The last clamp value sets its largest font size. */
 .engineer-name {
     padding: 6px 12px;
     font-size: clamp(16px, 2.5vw, 22px);
 }
 
 /* TWO-COLUMN PAGE LAYOUT
-   Gives the directory a 140px column and the panel the remaining room.
-   Gap sets the space between them. Auto side margins center the pair. */
+   Gives the directory a 140px column and the white panel the rest.
+   Gap sets the space between the two columns. */
 .page-layout {
     display: grid;
     grid-template-columns: 140px minmax(0, 1fr);
@@ -85,8 +93,8 @@ body {
 }
 
 /* SIDE DIRECTORY
-   Stacks the links on the left. Gap controls the space between them.
-   Top padding brings the first link in line with the panel heading. */
+   Stacks the links vertically. Top padding brings the first link
+   closer to the height of the heading in the white panel. */
 .directory-bar {
     display: flex;
     flex-direction: column;
@@ -96,8 +104,8 @@ body {
 }
 
 /* DIRECTORY LINKS
-   Uses cream lettering directly on the green background.
-   The underline offset leaves a little space below the letters. */
+   Sets the links in cream. Underline offset leaves a little space
+   between the lettering and any underline. */
 .directory-bar a {
     color: #f7f3e8;
     font-size: 1rem;
@@ -107,8 +115,8 @@ body {
 }
 
 /* DIRECTORY LINK STATES
-   Gold marks the current page. Hover adds an underline.
-   The outline shows which link is selected with the Tab key. */
+   Gold underlines the current page, and hovering underlines a link.
+   The white outline shows which link you reached with the Tab key. */
 .directory-bar a:hover,
 .directory-bar a[aria-current="page"] {
     text-decoration: underline;
@@ -120,13 +128,13 @@ body {
 }
 
 .directory-bar a:focus-visible {
-    outline: 2px solid #f7f3e8;
+    outline: 2px solid #ffffff;
     outline-offset: 4px;
 }
 
 /* SHARED PAGE PANEL
-   Sets the white background, thin gold border, and space inside.
-   Min-height gives the panel depth while it has little content. */
+   Sets the white background and thin gold border.
+   Padding creates room inside, and min-height sets the minimum height. */
 .page-panel {
     box-sizing: border-box;
     min-height: 340px;
@@ -137,7 +145,7 @@ body {
 }
 
 /* PAGE TITLE
-   Sets the heading size and the space before the content below it. */
+   Sets the heading size and the space below it. */
 .page-title {
     margin: 0 0 20px;
     font-size: clamp(26px, 4vw, 36px);
@@ -145,8 +153,8 @@ body {
 }
 
 /* SMALL SCREENS
-   Moves the directory above the panel when the side column would
-   take too much room. The links wrap if they need another line. */
+   Moves the directory above the panel when there's less room.
+   The links wrap onto another line if needed. */
 @media (max-width: 640px) {
     .page-layout {
         grid-template-columns: minmax(0, 1fr);
