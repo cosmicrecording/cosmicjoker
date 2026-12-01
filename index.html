@@ -12,12 +12,12 @@
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
 
     <!-- SHARED STYLESHEET
-         Loads the colors, film grain, and page layout. -->
+         Loads the fonts, green grain, and directory layout. -->
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <!-- STUDIO HEADER
-         Holds the full Joker logo and the two name boxes. -->
+         Holds the illustrated Joker and the two white name boxes. -->
     <header class="studio-header">
         <div class="name-stack">
             <h1 class="studio-name">Cosmic Joker</h1>
@@ -32,14 +32,21 @@
     </header>
 
     <!-- PAGE LAYOUT
-         Groups the directory and white panel so CSS can put them side by side. -->
+         Groups the directory and white panel so they can sit side by side. -->
     <div class="page-layout">
 
         <!-- DIRECTORY
-             Links to the main pages. On each page, move aria-current="page"
-             to the link that should have the gold underline. -->
+             On each page, move aria-current="page" and the four ball spans
+             to that page's link. The ball numbers are decorative, so screen
+             readers announce only the link name and whether it's current. -->
         <nav class="directory-bar" aria-label="Main navigation">
-            <a href="/" aria-current="page">Home</a>
+            <a href="/" aria-current="page">
+                Home
+                <span class="pool-ball pool-ball-1" aria-hidden="true">1</span>
+                <span class="pool-ball pool-ball-2" aria-hidden="true">2</span>
+                <span class="pool-ball pool-ball-11" aria-hidden="true">11</span>
+                <span class="pool-ball pool-ball-8" aria-hidden="true">8</span>
+            </a>
             <a href="/recording/">Recordings</a>
             <a href="/equipment/">Equipment</a>
             <a href="/contact/">Contact</a>
