@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- PAGE SETUP
-         Sets the browser tab title and lets the layout fit phone screens. -->
+         Sets the tab title and lets the layout fit phone screens. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cosmic Joker</title>
@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
 
     <!-- SHARED STYLESHEET
-         Loads the fonts, green grain, and playing-card styles. -->
+         Loads the star field, fonts, directory, and panel styles. -->
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -36,21 +36,10 @@
     <div class="page-layout">
 
         <!-- DIRECTORY
-             Aria-current tells browsers that Home is the current page.
-             The A and hearts are decorative. Screen readers hear Home. -->
+             The constellation appears on the link marked aria-current="page".
+             Move that attribute to the matching link on each future page. -->
         <nav class="directory-bar" aria-label="Main navigation">
-            <a class="home-card" href="/" aria-current="page">
-                <span class="card-corner card-corner-top" aria-hidden="true">
-                    A<span>♥</span>
-                </span>
-
-                <span class="card-label">Home</span>
-                <span class="card-heart" aria-hidden="true">♥</span>
-
-                <span class="card-corner card-corner-bottom" aria-hidden="true">
-                    A<span>♥</span>
-                </span>
-            </a>
+            <a href="/" aria-current="page">Home</a>
             <a href="/recording/">Recordings</a>
             <a href="/equipment/">Equipment</a>
             <a href="/contact/">Contact</a>
