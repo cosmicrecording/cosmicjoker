@@ -16,9 +16,8 @@ body {
 }
 
 /* PAGE WIDTH AND LOGO SETTINGS
-   Max-width sets the widest the header and panel can get.
-   The last value in logo-width caps the size of the Joker.
-   Logo-drop sets how far the image hangs below the header. */
+   Max-width sets how wide the header and white panel can get.
+   Logo-width sets the Joker's size. Logo-drop controls the overlap. */
 .page-layout {
     --logo-width: clamp(190px, 25vw, 295px);
     --logo-drop: calc(var(--logo-width) * 0.27);
@@ -29,7 +28,7 @@ body {
 }
 
 /* TOP HEADER
-   Lines the menu up just above the panel.
+   Lines up the menu just above the panel.
    The bottom margin leaves a small strip of sky below the links. */
 .studio-header {
     display: flex;
@@ -57,8 +56,8 @@ body {
 }
 
 /* TOP DIRECTORY
-   The negative left margin brings Home closer to the visible Joker.
-   Gap sets the distance between menu links. */
+   The left margin pulls the menu toward the visible Joker.
+   The extra 10px moves the whole row left. Gap separates the links. */
 .directory-bar {
     position: relative;
     z-index: 2;
@@ -67,7 +66,7 @@ body {
     align-items: center;
     min-width: 0;
     gap: 4px 8px;
-    margin-inline-start: calc(var(--logo-width) * -0.28);
+    margin-inline-start: calc(var(--logo-width) * -0.28 - 10px);
 }
 
 /* DIRECTORY LINKS
@@ -84,7 +83,7 @@ body {
 
 /* CURRENT HOME LINK
    Centers Home inside its hand-drawn frame.
-   The black fill keeps speckles away from the label. */
+   The black fill keeps background speckles away from the lettering. */
 .directory-bar .constellation-link {
     position: relative;
     display: grid;
@@ -98,7 +97,7 @@ body {
 
 /* HAND-DRAWN HOME BORDER
    Draws the frame in white ink. Stroke-dasharray gives the line
-   its uneven dash lengths, and rounded ends soften the marks. */
+   its uneven dashes, and rounded ends soften the marks. */
 .home-outline {
     position: absolute;
     inset: 0;
@@ -122,8 +121,8 @@ body {
 }
 
 /* HOVER AND KEYBOARD FOCUS
-   Underlines other links on hover.
-   A white outline marks the link you've reached with the Tab key. */
+   Underlines the other links on hover.
+   A white outline marks the link you reach with the Tab key. */
 .directory-bar a:hover:not([aria-current="page"]) {
     text-decoration: underline;
 }
@@ -135,7 +134,7 @@ body {
 }
 
 /* WHITE CONTENT PANEL
-   Adds extra room at the top so photos and text clear the Joker.
+   Top padding gives photos and text room to clear the Joker.
    Min-height sets the panel's starting height. */
 .page-panel {
     box-sizing: border-box;
@@ -168,7 +167,8 @@ body {
 }
 
 /* SMALL SCREENS
-   Uses a smaller Joker and tighter gaps so the menu can wrap beside it. */
+   Shrinks the Joker and restores the original menu offset on phones.
+   The tighter gap helps the links wrap beside the artwork. */
 @media (max-width: 600px) {
     .page-layout {
         --logo-width: clamp(140px, 34vw, 185px);
@@ -179,5 +179,6 @@ body {
 
     .directory-bar {
         gap: 2px 4px;
+        margin-inline-start: calc(var(--logo-width) * -0.28);
     }
 }
