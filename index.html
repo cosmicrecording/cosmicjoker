@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- PAGE SETUP
-         Sets the browser tab title and lets the layout fit phone screens. -->
+         Sets the browser tab title and lets the page fit phone screens. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cosmic Joker</title>
@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
 
     <!-- SHARED STYLESHEET
-         Loads the star field, circular logo, and top menu. -->
+         Loads the star field, compact header, and photo caption styles. -->
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -21,19 +21,19 @@
     <div class="page-layout">
 
         <!-- TOP HEADER
-             Holds the Joker on the left and the directory beside it. -->
+             Places the full Joker just to the left of the menu. -->
         <header class="studio-header">
             <a class="studio-logo-link" href="/" aria-label="Cosmic Joker home">
                 <img
                     class="studio-logo"
                     src="/images/logos/cosmic-joker-logo.png"
                     alt="Cosmic Joker illustrated logo"
-                    width="210">
+                    width="184">
             </a>
 
             <!-- DIRECTORY
-                 Aria-current identifies Home as the current page.
-                 The decorative outline is hidden from screen readers. -->
+                 Aria-current marks Home as the current page.
+                 The outline is decorative, so screen readers hear just Home. -->
             <nav class="directory-bar" aria-label="Main navigation">
                 <a class="constellation-link" href="/" aria-current="page">
                     <span>Home</span>
@@ -62,9 +62,22 @@
         </header>
 
         <!-- WHITE CONTENT PANEL
-             Future homepage text, photos, and album covers go here. -->
+             This space holds the homepage photo and its caption. -->
         <main class="page-panel" aria-label="Homepage content">
-            <!-- Homepage content goes here. -->
+
+            <!-- SESSION PHOTO
+                 Upload your photo to images/session-photo.jpg.
+                 Then remove the comment markers around the figure below.
+                 Describe what's visible in alt and name the subject in the caption. -->
+            <!--
+            <figure class="session-photo">
+                <img
+                    src="/images/session-photo.jpg"
+                    alt="Describe what is visible in your photo">
+                <figcaption>Name the gear, artist, or session here.</figcaption>
+            </figure>
+            -->
+
         </main>
 
     </div>
