@@ -1,10 +1,6 @@
-/* WEB FONT
-   Loads Bricolage Grotesque for the heading above the white panel. */
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&display=swap");
-
 /* NIGHT SKY BACKGROUND
    Draws tiny white speckles on black.
-   Lower the percentages after the slash to make the speckles fainter. */
+   Lower the percentages after the slash to dim the speckles. */
 body {
     min-height: 100vh;
     margin: 0;
@@ -20,31 +16,34 @@ body {
 }
 
 /* TWO-COLUMN PAGE LAYOUT
-   Gives the logo and directory one column and the main content the rest.
-   Align-items start makes both columns begin at the same height.
-   The 32px top margin sets how high the whole layout sits on the page. */
+   Starts the layout near the left edge and gives the main frame
+   most of the width. The width and margin leave 20px at each side. */
 .page-layout {
     display: grid;
-    grid-template-columns: clamp(190px, 23vw, 290px) minmax(0, 1fr);
+    grid-template-columns: clamp(190px, 22vw, 270px) minmax(0, 1fr);
     align-items: start;
     gap: clamp(20px, 4vw, 48px);
     width: calc(100% - 40px);
-    max-width: 1140px;
-    margin: 32px auto 48px;
+    max-width: 1440px;
+    margin: 28px 20px 48px;
 }
 
 /* LEFT COLUMN
-   Stacks the Joker above the directory.
-   Gap sets the distance between the image and the first link. */
+   Stacks the Joker and menu and aligns them to the left.
+   Gap sets the space between the image and the menu border. */
 .studio-sidebar {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
 }
 
+.studio-header {
+    width: 100%;
+}
+
 /* JOKER LOGO
-   Lets the logo fill the left column up to 290px.
-   Height auto preserves the image's proportions. */
+   Lets the image fill the sidebar. Height auto keeps it in proportion. */
 .studio-logo-link {
     display: block;
     width: 100%;
@@ -57,19 +56,24 @@ body {
     height: auto;
 }
 
-/* SIDE DIRECTORY
-   Stacks the links and centers the group beneath the Joker.
-   Align-items flex-start keeps the links aligned with each other. */
+/* SOLID MENU BORDER
+   Draws a straight white rectangle around the links.
+   Padding leaves space between the links and the border. */
 .directory-bar {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    align-self: center;
     gap: 6px;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #ffffff;
+    background-color: #080808;
 }
 
 /* DIRECTORY LINKS
-   Sets the labels in cream and gives each link room to click or tap. */
+   Sets the labels in cream and leaves room around each link to click or tap. */
 .directory-bar a {
     padding: 10px 17px;
     color: #f7f3e8;
@@ -132,32 +136,21 @@ body {
     outline-offset: 3px;
 }
 
-/* PAGE HEADING
-   Puts the title on the black background above the panel.
-   The 16px bottom margin gives it room before the border. */
-.page-title {
-    margin: 0 0 16px;
-    color: #f7f3e8;
-    font-family: "Bricolage Grotesque", Arial, sans-serif;
-    font-size: clamp(26px, 4vw, 36px);
-    font-weight: 700;
-    line-height: 1.15;
-}
-
-/* SHARED PAGE PANEL
-   Sets the white content area, inner spacing, and thin gold border. */
+/* DASHED MAIN FRAME
+   Draws a thicker white dashed border around the main area.
+   Transparent lets the star field show inside. Min-height makes the
+   frame taller on larger screens and lets it grow when you add content. */
 .page-panel {
     box-sizing: border-box;
-    min-height: 340px;
+    min-height: clamp(440px, 66vh, 720px);
     padding: clamp(20px, 4vw, 40px);
-    background-color: #ffffff;
-    color: #20352b;
-    border: 2px solid #bca16b;
+    border: 3px dashed #ffffff;
+    background-color: transparent;
 }
 
 /* SMALL SCREENS
-   Stacks both columns and lets the directory links wrap beneath the logo.
-   The smaller logo cap keeps the content closer to the top on phones. */
+   Stacks the logo, menu, and frame. The links wrap inside the
+   solid menu border if there isn't enough room for one row. */
 @media (max-width: 640px) {
     .page-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -173,6 +166,9 @@ body {
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
-        align-self: flex-start;
+    }
+
+    .page-panel {
+        min-height: 320px;
     }
 }
