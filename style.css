@@ -1,6 +1,6 @@
 /* PAGE COLORS, FONT, AND FILM GRAIN
    Sets the dark pine background and uses Arial across the site.
-   The long background-image line draws a repeating grain tile.
+   The long background-image line draws the grain.
    For softer grain, change opacity='.48' to '.35' in that line. */
 body {
     margin: 0;
@@ -13,20 +13,20 @@ body {
 }
 
 /* HEADER LAYOUT
-   Arranges the logo and names side by side near the left edge.
-   Padding sets the distance from the edge. Gap separates the items. */
+   Places the logo and name boxes side by side near the left edge.
+   The bottom margin leaves 24px between the header and the layout below. */
 .studio-header {
     display: flex;
     align-items: center;
     gap: clamp(14px, 4vw, 32px);
     max-width: 900px;
-    margin: 48px 0;
+    margin: 48px 0 24px;
     padding: 0 20px;
 }
 
 /* JOKER LOGO
-   Order puts the logo on the left. The last value in clamp caps
-   its width at 210px, and height auto keeps it in proportion. */
+   Order puts the logo on the left. The last clamp value sets
+   its maximum width. Height auto keeps the artwork in proportion. */
 .studio-logo {
     order: -1;
     display: block;
@@ -36,8 +36,8 @@ body {
 }
 
 /* NAME STACK
-   Puts Jack Carek below Cosmic Joker and lines up their left edges.
-   Gap sets the vertical space between the two boxes. */
+   Places Jack Carek below Cosmic Joker and lines up their left edges.
+   Gap sets the vertical space between the boxes. */
 .name-stack {
     display: flex;
     flex-direction: column;
@@ -45,9 +45,9 @@ body {
     gap: 10px;
 }
 
-/* SHARED NAME BOX STYLES
-   Gives both names white backgrounds and dark green lettering.
-   Margin zero removes the browser's default spacing around the text. */
+/* SHARED NAME BOXES
+   Gives both names white backgrounds and dark green text.
+   Margin zero removes the browser's default space around each name. */
 .studio-name,
 .engineer-name {
     margin: 0;
@@ -57,8 +57,7 @@ body {
 }
 
 /* STUDIO NAME
-   Makes Cosmic Joker the larger, bold name.
-   Padding adds space between the letters and the box edges. */
+   Sets the larger, bold name and the space inside its box. */
 .studio-name {
     padding: 8px 14px;
     font-size: clamp(22px, 5vw, 48px);
@@ -66,63 +65,71 @@ body {
 }
 
 /* ENGINEER NAME
-   Gives Jack Carek the smaller box.
-   The last value in clamp sets the maximum font size. */
+   Sets the smaller name. The last clamp value caps its font size. */
 .engineer-name {
     padding: 6px 12px;
     font-size: clamp(16px, 2.5vw, 22px);
 }
 
-/* DIRECTORY BAR LAYOUT
-   Matches the width of the white panel so their left edges line up.
-   Flex-wrap lets the tabs spill onto another row on narrow screens.
-   The 8px bottom margin sets the space above the panel. */
+/* TWO-COLUMN PAGE LAYOUT
+   Gives the directory a 140px column and the panel the remaining room.
+   Gap sets the space between them. Auto side margins center the pair. */
+.page-layout {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(20px, 4vw, 40px);
+    width: calc(100% - 40px);
+    max-width: 1140px;
+    margin: 0 auto 48px;
+}
+
+/* SIDE DIRECTORY
+   Stacks the links on the left. Gap controls the space between them.
+   Top padding brings the first link in line with the panel heading. */
 .directory-bar {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    width: calc(100% - 40px);
-    max-width: 960px;
-    margin: 0 auto 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: clamp(20px, 4vw, 40px);
 }
 
-/* DIRECTORY TABS
-   Gives each link a square white tab with dark green lettering.
-   Padding controls how much room each label has inside its tab. */
+/* DIRECTORY LINKS
+   Uses cream lettering directly on the green background.
+   The underline offset leaves a little space below the letters. */
 .directory-bar a {
-    padding: 9px 14px;
-    background-color: #ffffff;
-    color: #20352b;
-    font-size: 0.875rem;
-    font-weight: 700;
+    color: #f7f3e8;
+    font-size: 1rem;
+    line-height: 1.4;
     text-decoration: none;
+    text-underline-offset: 5px;
 }
 
-/* TAB STATES
-   Cream shows where your mouse is. Gold marks the current page.
-   The white outline shows which link is selected with the Tab key. */
-.directory-bar a:hover {
-    background-color: #f7f3e8;
+/* DIRECTORY LINK STATES
+   Gold marks the current page. Hover adds an underline.
+   The outline shows which link is selected with the Tab key. */
+.directory-bar a:hover,
+.directory-bar a[aria-current="page"] {
+    text-decoration: underline;
 }
 
 .directory-bar a[aria-current="page"] {
-    background-color: #bca16b;
+    text-decoration-color: #bca16b;
+    text-decoration-thickness: 2px;
 }
 
 .directory-bar a:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 2px;
+    outline: 2px solid #f7f3e8;
+    outline-offset: 4px;
 }
 
 /* SHARED PAGE PANEL
-   Centers the white panel and gives it a thin gold border.
-   Max-width caps its size, and padding adds room inside the border. */
+   Sets the white background, thin gold border, and space inside.
+   Min-height gives the panel depth while it has little content. */
 .page-panel {
     box-sizing: border-box;
-    width: calc(100% - 40px);
-    max-width: 960px;
     min-height: 340px;
-    margin: 0 auto 48px;
     padding: clamp(20px, 4vw, 40px);
     background-color: #ffffff;
     color: #20352b;
@@ -130,10 +137,26 @@ body {
 }
 
 /* PAGE TITLE
-   Sets the size of the heading inside the white panel.
-   The bottom margin leaves space before the content below it. */
+   Sets the heading size and the space before the content below it. */
 .page-title {
     margin: 0 0 20px;
     font-size: clamp(26px, 4vw, 36px);
     line-height: 1.15;
+}
+
+/* SMALL SCREENS
+   Moves the directory above the panel when the side column would
+   take too much room. The links wrap if they need another line. */
+@media (max-width: 640px) {
+    .page-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .directory-bar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        padding-top: 0;
+    }
 }
