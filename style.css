@@ -1,12 +1,11 @@
-/* PAGE COLORS, FONT, AND GRAIN
-   Sets the dark pine background and uses Arial throughout the site.
-   The long background-image line draws the repeating grain.
-   To dial the grain back, change opacity='.62' to '.45' in that line.
-   A lower baseFrequency makes the grain coarser. */
+/* PAGE COLORS, FONT, AND WOOD GRAIN
+   Sets the walnut background and uses Arial across the site.
+   The repeating texture stretches left to right like wood grain.
+   To soften it further, change opacity='.48' to '.35' in the long line. */
 body {
     margin: 0;
-    background-color: #20352b;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.62'/%3E%3C/svg%3E");
+    background-color: #4a3428;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320'%3E%3Cfilter id='wood'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009 .16' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23wood)' opacity='.48'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-blend-mode: soft-light;
     color: #f7f3e8;
@@ -14,9 +13,8 @@ body {
 }
 
 /* HEADER LAYOUT
-   Lines up the logo and name boxes side by side.
-   Padding sets the distance from the left edge.
-   Gap sets the space between the logo and the names. */
+   Arranges the logo and names side by side near the left edge.
+   Padding sets the space at the edge. Gap sets the space between items. */
 .studio-header {
     display: flex;
     align-items: center;
@@ -27,8 +25,8 @@ body {
 }
 
 /* JOKER LOGO
-   Order moves the logo to the left of the name boxes.
-   The last clamp value sets the maximum width.
+   Order places the logo to the left of the names.
+   The last clamp value caps its width at 210px.
    Height auto keeps the artwork in proportion. */
 .studio-logo {
     order: -1;
@@ -39,7 +37,7 @@ body {
 }
 
 /* NAME STACK
-   Puts Jack Carek below Cosmic Joker and aligns the left edges.
+   Places Jack Carek below Cosmic Joker and lines up their left edges.
    Gap sets the vertical space between the boxes. */
 .name-stack {
     display: flex;
@@ -50,7 +48,7 @@ body {
 
 /* SHARED NAME BOX STYLES
    Gives both names a white background and dark green text.
-   Margin zero removes the browser's default spacing around the names. */
+   Margin zero removes the browser's default space around the text. */
 .studio-name,
 .engineer-name {
     margin: 0;
@@ -61,7 +59,7 @@ body {
 
 /* STUDIO NAME
    Makes Cosmic Joker the larger, bolder name.
-   Padding adds room inside the box. */
+   Padding controls the space between the text and the box edges. */
 .studio-name {
     padding: 8px 14px;
     font-size: clamp(22px, 5vw, 48px);
@@ -77,9 +75,9 @@ body {
 }
 
 /* SHARED PAGE PANEL
-   Centers the white panel and leaves green margins on smaller screens.
-   Max-width includes the padding and border.
-   Min-height gives the panel some depth while it has little content. */
+   Centers the white panel and leaves room for the wood to show around it.
+   Max-width caps the full panel at 960px. Padding adds room inside.
+   The last value on the border line sets the muted gold color. */
 .page-panel {
     box-sizing: border-box;
     width: calc(100% - 40px);
@@ -93,8 +91,8 @@ body {
 }
 
 /* PAGE TITLE
-   Styles the heading inside the white panel.
-   The bottom margin adds space before the page content. */
+   Sets the heading size inside the white panel.
+   The bottom margin leaves space before the page content. */
 .page-title {
     margin: 0 0 20px;
     font-size: clamp(26px, 4vw, 36px);
