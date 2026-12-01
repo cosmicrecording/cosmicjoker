@@ -1,82 +1,81 @@
-/* NIGHT SKY BACKGROUND
-   Draws tiny white speckles on black.
-   Lower the percentages after the slash to dim the speckles. */
+/* PAGE COLORS AND FONT
+   Sets the site on a plain white background with near-black Arial text. */
 body {
     min-height: 100vh;
     margin: 0;
-    background-color: #080808;
-    background-image:
-        radial-gradient(circle at 17px 28px, rgb(255 255 255 / 21%) 0.55px, transparent 1px),
-        radial-gradient(circle at 51px 12px, rgb(255 255 255 / 16%) 0.5px, transparent 0.95px),
-        radial-gradient(circle at 92px 64px, rgb(255 255 255 / 30%) 0.65px, transparent 1.15px),
-        radial-gradient(circle at 43px 113px, rgb(255 255 255 / 42%) 0.75px, transparent 1.35px);
-    background-size: 61px 67px, 79px 89px, 127px 109px, 173px 149px;
-    color: #f7f3e8;
+    background-color: #ffffff;
+    color: #151515;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 /* TWO-COLUMN PAGE LAYOUT
-   Starts the layout near the left edge and gives the main frame
-   most of the width. The width and margin leave 20px at each side. */
+   Reserves the left column for the logo and menu.
+   The 20px side margins leave a little space at the edge of the screen. */
 .page-layout {
     display: grid;
     grid-template-columns: clamp(190px, 22vw, 270px) minmax(0, 1fr);
     align-items: start;
-    gap: clamp(20px, 4vw, 48px);
+    gap: clamp(24px, 5vw, 64px);
     width: calc(100% - 40px);
     max-width: 1440px;
     margin: 28px 20px 48px;
 }
 
 /* LEFT COLUMN
-   Stacks the Joker and menu and aligns them to the left.
-   Gap sets the space between the image and the menu border. */
+   Centers the menu under the circle.
+   Gap sets the distance from the circle to the top of the menu. */
 .studio-sidebar {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    align-items: center;
+    gap: 12px;
 }
 
 .studio-header {
     width: 100%;
 }
 
-/* JOKER LOGO
-   Lets the image fill the sidebar. Height auto keeps it in proportion. */
+/* CIRCULAR LOGO FRAME
+   Aspect-ratio makes the frame square and border-radius rounds it
+   into a circle. The border sets the thickness of the black ring. */
 .studio-logo-link {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     width: 100%;
-    max-width: 290px;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 2px solid #151515;
+    border-radius: 50%;
+    background-color: #ffffff;
 }
 
+/* JOKER ARTWORK
+   Displays the PNG slightly larger inside the circle because the file
+   has transparent space around the drawing. Adjust width to change the fit. */
 .studio-logo {
     display: block;
-    width: 100%;
+    flex-shrink: 0;
+    width: 108%;
     height: auto;
 }
 
-/* SOLID MENU BORDER
-   Draws a straight white rectangle around the links.
-   Padding leaves space between the links and the border. */
+/* DIRECTORY
+   Stacks the links beneath the Joker and centers each label.
+   Gap sets the vertical spacing between links. */
 .directory-bar {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 6px;
-    box-sizing: border-box;
-    width: max-content;
-    max-width: 100%;
-    padding: 10px;
-    border: 1px solid #ffffff;
-    background-color: #080808;
 }
 
 /* DIRECTORY LINKS
-   Sets the labels in cream and leaves room around each link to click or tap. */
+   Sets the text color and leaves room around each link to click or tap. */
 .directory-bar a {
     padding: 10px 17px;
-    color: #f7f3e8;
+    color: #151515;
     font-size: 1rem;
     line-height: 1.4;
     text-decoration: none;
@@ -84,8 +83,7 @@ body {
 }
 
 /* CURRENT HOME LINK
-   Centers Home inside its hand-drawn frame.
-   The black face keeps background speckles out of the lettering. */
+   Centers the Home label inside its hand-drawn frame. */
 .directory-bar .constellation-link {
     position: relative;
     display: grid;
@@ -93,21 +91,19 @@ body {
     box-sizing: border-box;
     width: 112px;
     min-height: 48px;
-    background-color: #080808;
-    color: #ffffff;
     font-weight: 700;
 }
 
 /* HAND-DRAWN HOME BORDER
-   Fits the drawing around Home. Stroke-dasharray gives the loop
-   its uneven dash lengths. Rounded ends soften each mark. */
+   Uses black ink on the white page. Stroke-dasharray sets the
+   uneven dash lengths, and the rounded ends soften the marks. */
 .home-outline {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     fill: none;
-    stroke: #ffffff;
+    stroke: #151515;
     stroke-linecap: round;
     stroke-linejoin: round;
     pointer-events: none;
@@ -124,33 +120,27 @@ body {
 }
 
 /* HOVER AND KEYBOARD FOCUS
-   Underlines the other directory links on hover.
-   A white outline shows which link you've reached with the Tab key. */
+   Underlines the other links on hover.
+   A black outline shows which link you've reached with the Tab key. */
 .directory-bar a:hover:not([aria-current="page"]) {
     text-decoration: underline;
 }
 
 .directory-bar a:focus-visible,
 .studio-logo-link:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 3px;
+    outline: 2px solid #151515;
+    outline-offset: 4px;
 }
 
-/* DASHED MAIN FRAME
-   Draws a thicker white dashed border around the main area.
-   Transparent lets the star field show inside. Min-height makes the
-   frame taller on larger screens and lets it grow when you add content. */
-.page-panel {
-    box-sizing: border-box;
-    min-height: clamp(440px, 66vh, 720px);
-    padding: clamp(20px, 4vw, 40px);
-    border: 3px dashed #ffffff;
-    background-color: transparent;
+/* MAIN CONTENT
+   Lets future content fill the available space on the right. */
+.page-content {
+    min-width: 0;
 }
 
 /* SMALL SCREENS
-   Stacks the logo, menu, and frame. The links wrap inside the
-   solid menu border if there isn't enough room for one row. */
+   Stacks the sidebar above the content and makes the logo smaller.
+   The menu stays directly underneath the circle. */
 @media (max-width: 640px) {
     .page-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -158,17 +148,7 @@ body {
         margin-top: 20px;
     }
 
-    .studio-logo-link {
-        max-width: 210px;
-    }
-
-    .directory-bar {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-    }
-
-    .page-panel {
-        min-height: 320px;
+    .studio-sidebar {
+        width: min(210px, 100%);
     }
 }
