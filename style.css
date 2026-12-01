@@ -1,6 +1,6 @@
 /* NIGHT SKY BACKGROUND
    Draws tiny white speckles on black.
-   Lower the percentages after the slash to make the stars fainter. */
+   Lower the percentages after the slash to dim the stars. */
 body {
     min-height: 100vh;
     margin: 0;
@@ -15,55 +15,64 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* SHARED PAGE WIDTH
-   Centers the header and white panel together.
-   The 960px cap sets their maximum width on desktop. */
+/* PAGE WIDTH AND LOGO SETTINGS
+   Centers the header and panel together.
+   Logo width controls the image size. Logo drop controls how far
+   the image extends below the header and onto the white panel. */
 .page-layout {
+    --logo-width: clamp(190px, 24vw, 285px);
+    --logo-drop: calc(var(--logo-width) * 0.27);
+
     width: calc(100% - 48px);
     max-width: 960px;
     margin: 24px auto 48px;
 }
 
 /* TOP HEADER
-   Lines up the bottom of the Joker with the menu.
-   The 6px bottom margin tucks the panel just below the menu. */
+   Lines up the menu just above the white panel.
+   The small bottom margin leaves a strip of sky below the links. */
 .studio-header {
     display: flex;
     align-items: flex-end;
-    gap: 0;
     margin-bottom: 6px;
 }
 
 /* JOKER LOGO
-   Caps the logo at 185px. The small downward shift helps the
-   artwork sit near the panel despite the PNG's transparent margins. */
+   The negative bottom margin lets the Joker dip onto the panel.
+   Z-index keeps the artwork above the white. Moving the image left
+   compensates for the transparent margin built into the PNG. */
 .studio-logo-link {
+    position: relative;
+    z-index: 1;
     display: block;
     flex-shrink: 0;
-    width: clamp(110px, 16vw, 185px);
+    width: var(--logo-width);
+    margin-bottom: calc(0px - var(--logo-drop));
 }
 
 .studio-logo {
     display: block;
     width: 100%;
     height: auto;
-    transform: translateY(10%);
+    transform: translateX(-22%);
 }
 
 /* TOP DIRECTORY
-   Runs the links across the header and lets them wrap when needed.
-   The negative left margin uses some of the PNG's empty side padding
-   to bring Home closer to the visible artwork. */
+   Pulls the menu into the space beside the visible Joker.
+   The negative margin moves it left, and gap sets the space between links. */
 .directory-bar {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    min-width: 0;
     gap: 4px 8px;
-    margin-inline-start: -12px;
+    margin-inline-start: calc(var(--logo-width) * -0.28);
 }
 
 /* DIRECTORY LINKS
-   Uses regular-weight Arial and warm white text over the stars. */
+   Uses regular-weight Arial and warm white text against the sky. */
 .directory-bar a {
     padding: 5px 9px;
     color: #f7f3e8;
@@ -75,8 +84,8 @@ body {
 }
 
 /* CURRENT HOME LINK
-   Centers the label inside the hand-drawn frame.
-   The black fill keeps speckles away from the lettering. */
+   Centers Home inside the hand-drawn frame.
+   The black fill keeps background speckles away from the label. */
 .directory-bar .constellation-link {
     position: relative;
     display: grid;
@@ -89,8 +98,8 @@ body {
 }
 
 /* HAND-DRAWN HOME BORDER
-   Draws the frame in white ink. Stroke-dasharray sets the uneven
-   dash lengths, and rounded ends soften the marks. */
+   Draws the frame in white ink. Stroke-dasharray gives the line
+   its uneven dashes, and round ends soften the marks. */
 .home-outline {
     position: absolute;
     inset: 0;
@@ -114,8 +123,8 @@ body {
 }
 
 /* HOVER AND KEYBOARD FOCUS
-   Underlines the other links on hover.
-   A white outline marks the link you've reached with the Tab key. */
+   Underlines other links on hover.
+   A white outline shows which link you've reached with the Tab key. */
 .directory-bar a:hover:not([aria-current="page"]) {
     text-decoration: underline;
 }
@@ -127,19 +136,19 @@ body {
 }
 
 /* WHITE CONTENT PANEL
-   Gives the page a white space for photos and text.
-   Min-height sets its starting height. Padding adds room inside. */
+   Leaves extra room at the top so future photos or text
+   won't run underneath the overlapping Joker. */
 .page-panel {
     box-sizing: border-box;
     min-height: 340px;
     padding: clamp(20px, 4vw, 40px);
+    padding-top: calc(var(--logo-drop) + 12px);
     background-color: #ffffff;
     color: #151515;
 }
 
 /* SESSION PHOTO AND CAPTION
-   Lets the photo shrink on phones and keeps its original proportions.
-   The serif caption sits a little below the image. */
+   Keeps the photo in proportion and places a serif caption below it. */
 .session-photo {
     max-width: 640px;
     margin: 0 auto;
@@ -160,23 +169,16 @@ body {
 }
 
 /* SMALL SCREENS
-   Stacks the menu below the Joker and resets the desktop nudges. */
+   Shrinks the Joker while keeping it beside the wrapping menu. */
 @media (max-width: 600px) {
     .page-layout {
+        --logo-width: clamp(140px, 34vw, 185px);
+
         width: calc(100% - 32px);
-    }
-
-    .studio-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-    }
-
-    .studio-logo {
-        transform: none;
+        margin-top: 18px;
     }
 
     .directory-bar {
-        margin-inline-start: 0;
+        gap: 2px 4px;
     }
 }
