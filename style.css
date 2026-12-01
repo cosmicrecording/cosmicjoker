@@ -1,9 +1,10 @@
 /* PAGE COLORS AND FONT
-   Sets the site on a plain white background with near-black Arial text. */
+   Sets the warm paper background and near-black Arial text.
+   Change background-color here to try a different color for the page. */
 body {
     min-height: 100vh;
     margin: 0;
-    background-color: #ffffff;
+    background-color: #f5f0e6;
     color: #151515;
     font-family: Arial, Helvetica, sans-serif;
 }
@@ -36,8 +37,8 @@ body {
 }
 
 /* CIRCULAR LOGO FRAME
-   Aspect-ratio makes the frame square and border-radius rounds it
-   into a circle. The border sets the thickness of the black ring. */
+   Draws the black ring and fills it with dusty blue.
+   Change background-color here to try a different color inside the circle. */
 .studio-logo-link {
     display: flex;
     align-items: center;
@@ -48,12 +49,12 @@ body {
     overflow: hidden;
     border: 2px solid #151515;
     border-radius: 50%;
-    background-color: #ffffff;
+    background-color: #c5d7da;
 }
 
 /* JOKER ARTWORK
-   Displays the PNG slightly larger inside the circle because the file
-   has transparent space around the drawing. Adjust width to change the fit. */
+   Displays the PNG slightly larger to account for its transparent margins.
+   Adjust width to change how much room the artwork takes up in the circle. */
 .studio-logo {
     display: block;
     flex-shrink: 0;
@@ -95,8 +96,8 @@ body {
 }
 
 /* HAND-DRAWN HOME BORDER
-   Uses black ink on the white page. Stroke-dasharray sets the
-   uneven dash lengths, and the rounded ends soften the marks. */
+   Draws the frame in black ink. Stroke-dasharray gives the loop
+   its uneven dash lengths, and rounded ends soften the marks. */
 .home-outline {
     position: absolute;
     inset: 0;
