@@ -1,14 +1,20 @@
-/* PAGE COLORS AND FONT
-   Sets the dark pine background and uses Arial throughout the site. */
+/* PAGE COLORS, FONT, AND GRAIN
+   Sets the dark pine background and uses Arial throughout the site.
+   The long background-image line draws a small repeating grain tile.
+   Change opacity='.24' inside that line to '.35' for stronger grain
+   or '.12' for a subtler effect. */
 body {
     margin: 0;
     background-color: #20352b;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.24'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-blend-mode: soft-light;
     color: #f7f3e8;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 /* HEADER LAYOUT
-   Lines up the logo and names side by side.
+   Lines up the logo and name boxes side by side.
    Padding sets the distance from the left edge.
    Gap sets the space between the logo and the names. */
 .studio-header {
@@ -72,8 +78,8 @@ body {
 
 /* SHARED PAGE PANEL
    Centers the white panel and leaves green margins on smaller screens.
-   Max-width caps it at 960px, including the padding and border.
-   Min-height gives it some depth while the page has little content. */
+   Max-width includes the padding and border.
+   Min-height gives the panel some depth while it has little content. */
 .page-panel {
     box-sizing: border-box;
     width: calc(100% - 40px);
@@ -87,7 +93,7 @@ body {
 }
 
 /* PAGE TITLE
-   Styles the heading inside each white panel.
+   Styles the heading inside the white panel.
    The bottom margin adds space before the page content. */
 .page-title {
     margin: 0 0 20px;
