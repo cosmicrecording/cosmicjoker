@@ -1,8 +1,7 @@
 /* PAGE COLORS, FONT, AND FILM GRAIN
    Sets the dark pine background and uses Arial across the site.
    The long background-image line draws a repeating grain tile.
-   In that line, baseFrequency='.72' sets the grain size.
-   Change opacity='.48' to '.35' if you want the grain softer. */
+   For softer grain, change opacity='.48' to '.35' in that line. */
 body {
     margin: 0;
     background-color: #20352b;
@@ -15,7 +14,7 @@ body {
 
 /* HEADER LAYOUT
    Arranges the logo and names side by side near the left edge.
-   Padding sets the space at the edge. Gap sets the space between items. */
+   Padding sets the distance from the edge. Gap separates the items. */
 .studio-header {
     display: flex;
     align-items: center;
@@ -26,9 +25,8 @@ body {
 }
 
 /* JOKER LOGO
-   Order places the logo to the left of the names.
-   The last clamp value caps its width at 210px.
-   Height auto keeps the artwork in proportion. */
+   Order puts the logo on the left. The last value in clamp caps
+   its width at 210px, and height auto keeps it in proportion. */
 .studio-logo {
     order: -1;
     display: block;
@@ -38,8 +36,8 @@ body {
 }
 
 /* NAME STACK
-   Places Jack Carek below Cosmic Joker and aligns the left edges.
-   Gap sets the vertical space between the boxes. */
+   Puts Jack Carek below Cosmic Joker and lines up their left edges.
+   Gap sets the vertical space between the two boxes. */
 .name-stack {
     display: flex;
     flex-direction: column;
@@ -48,8 +46,8 @@ body {
 }
 
 /* SHARED NAME BOX STYLES
-   Gives both names a white background and dark green text.
-   Margin zero removes the browser's default space around each name. */
+   Gives both names white backgrounds and dark green lettering.
+   Margin zero removes the browser's default spacing around the text. */
 .studio-name,
 .engineer-name {
     margin: 0;
@@ -59,8 +57,8 @@ body {
 }
 
 /* STUDIO NAME
-   Makes Cosmic Joker the larger, bolder name.
-   Padding controls the space between the text and the box edges. */
+   Makes Cosmic Joker the larger, bold name.
+   Padding adds space between the letters and the box edges. */
 .studio-name {
     padding: 8px 14px;
     font-size: clamp(22px, 5vw, 48px);
@@ -68,17 +66,57 @@ body {
 }
 
 /* ENGINEER NAME
-   Gives Jack Carek the smaller white box.
-   The last clamp value sets the largest font size. */
+   Gives Jack Carek the smaller box.
+   The last value in clamp sets the maximum font size. */
 .engineer-name {
     padding: 6px 12px;
     font-size: clamp(16px, 2.5vw, 22px);
 }
 
+/* DIRECTORY BAR LAYOUT
+   Matches the width of the white panel so their left edges line up.
+   Flex-wrap lets the tabs spill onto another row on narrow screens.
+   The 8px bottom margin sets the space above the panel. */
+.directory-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: calc(100% - 40px);
+    max-width: 960px;
+    margin: 0 auto 8px;
+}
+
+/* DIRECTORY TABS
+   Gives each link a square white tab with dark green lettering.
+   Padding controls how much room each label has inside its tab. */
+.directory-bar a {
+    padding: 9px 14px;
+    background-color: #ffffff;
+    color: #20352b;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* TAB STATES
+   Cream shows where your mouse is. Gold marks the current page.
+   The white outline shows which link is selected with the Tab key. */
+.directory-bar a:hover {
+    background-color: #f7f3e8;
+}
+
+.directory-bar a[aria-current="page"] {
+    background-color: #bca16b;
+}
+
+.directory-bar a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
 /* SHARED PAGE PANEL
-   Centers the white panel and leaves green margins at the sides.
-   Max-width caps the full panel at 960px. Padding adds room inside.
-   The border line sets the thickness and color of the gold edge. */
+   Centers the white panel and gives it a thin gold border.
+   Max-width caps its size, and padding adds room inside the border. */
 .page-panel {
     box-sizing: border-box;
     width: calc(100% - 40px);
@@ -92,8 +130,8 @@ body {
 }
 
 /* PAGE TITLE
-   Sets the heading size inside the white panel.
-   The bottom margin leaves space before the page content. */
+   Sets the size of the heading inside the white panel.
+   The bottom margin leaves space before the content below it. */
 .page-title {
     margin: 0 0 20px;
     font-size: clamp(26px, 4vw, 36px);
