@@ -1,5 +1,5 @@
 /* WEB FONT
-   Loads Bricolage Grotesque for the names and page headings. */
+   Loads Bricolage Grotesque for the studio names and page headings. */
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap");
 
 /* DARK GREEN AND FINE GRAIN
@@ -17,8 +17,8 @@ body {
 }
 
 /* HEADER LAYOUT
-   Places the Joker and the name boxes side by side.
-   The 24px bottom margin sets the space before the directory and panel. */
+   Sets the logo and names side by side.
+   The 24px bottom margin controls the space before the directory and panel. */
 .studio-header {
     display: flex;
     align-items: center;
@@ -50,7 +50,7 @@ body {
 }
 
 /* SHARED NAME BOXES
-   Sets the white boxes, dark green lettering, and Bricolage font. */
+   Sets the white backgrounds, dark green lettering, and Bricolage font. */
 .studio-name,
 .engineer-name {
     margin: 0;
@@ -61,7 +61,7 @@ body {
 }
 
 /* STUDIO NAME
-   Sets the larger, heavier type for Cosmic Joker. */
+   Sets the larger, heavier lettering for Cosmic Joker. */
 .studio-name {
     padding: 8px 14px;
     font-size: clamp(22px, 5vw, 48px);
@@ -69,7 +69,7 @@ body {
 }
 
 /* ENGINEER NAME
-   Sets the smaller, regular-weight type for Jack Carek. */
+   Sets the smaller, regular-weight lettering for Jack Carek. */
 .engineer-name {
     padding: 6px 12px;
     font-size: clamp(16px, 2.5vw, 22px);
@@ -100,10 +100,8 @@ body {
 }
 
 /* DIRECTORY LINKS
-   Gives each label room for the corner balls so the text stays aligned.
-   Position relative anchors the balls to the current link. */
+   Gives the links cream lettering and room around each label. */
 .directory-bar a {
-    position: relative;
     padding: 9px 18px;
     color: #f7f3e8;
     font-size: 1rem;
@@ -112,79 +110,66 @@ body {
     text-underline-offset: 5px;
 }
 
-/* POOL BALL SHAPE
-   Sets the diameter and rounds each ball into a circle.
-   The small highlight and darker lower edge give the ball depth. */
-.pool-ball {
+/* HOME CARD FACE
+   Turns the current Home link into a horizontal ace of hearts.
+   Width and min-height set the card's proportions.
+   The red color variable is shared by all three heart symbols. */
+.directory-bar .home-card[aria-current="page"] {
+    --heart-red: #a52b3a;
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 118px;
+    min-height: 52px;
+    padding: 8px 14px 8px 22px;
+    border: 1px solid #dfd3b9;
+    border-radius: 5px;
+    background-color: #fffaf0;
+    color: #20352b;
+}
+
+/* CARD LABEL AND LARGE HEART
+   Keeps Home prominent and places a red heart beside it. */
+.card-label {
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
+    font-weight: 800;
+}
+
+.card-heart {
+    color: var(--heart-red);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    line-height: 1;
+}
+
+/* ACE CORNER MARKINGS
+   Places a small A over a heart in opposite corners.
+   The lower marking turns upside down, just like on a playing card. */
+.card-corner {
     position: absolute;
     display: grid;
-    place-items: center;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background-color: var(--ball-color);
-    background-image:
-        radial-gradient(circle at 27% 22%, rgb(255 255 255 / 65%), transparent 29%),
-        linear-gradient(transparent 45%, rgb(0 0 0 / 28%));
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 25%);
-    font: 700 8px / 1 Arial, Helvetica, sans-serif;
-    pointer-events: none;
+    justify-items: center;
+    color: var(--heart-red);
+    font: bold 10px / 0.95 Georgia, "Times New Roman", serif;
 }
 
-/* NUMBER SPOTS
-   Draws an ivory circle behind each number.
-   The number comes from the text inside its span in index.html. */
-.pool-ball::before {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background-color: #fffaf0;
-    z-index: -1;
+.card-corner-top {
+    top: 5px;
+    left: 5px;
 }
 
-.pool-ball {
-    isolation: isolate;
-    color: #171717;
-}
-
-/* BALL COLORS AND CORNERS
-   Each ball gets a color and a corner of the active link.
-   The red 11 uses a diagonal band across an ivory ball. */
-.pool-ball-1 {
-    --ball-color: #e9ba42;
-    top: 0;
-    left: 0;
-}
-
-.pool-ball-2 {
-    --ball-color: #4f83bd;
-    top: 0;
-    right: 0;
-}
-
-.pool-ball-11 {
-    --ball-color: #fff7e5;
-    bottom: 0;
-    left: 0;
-    background-image:
-        radial-gradient(circle at 27% 22%, rgb(255 255 255 / 65%), transparent 29%),
-        linear-gradient(transparent 45%, rgb(0 0 0 / 23%)),
-        linear-gradient(-20deg, transparent 25%, #bd403c 25% 75%, transparent 75%);
-}
-
-.pool-ball-8 {
-    --ball-color: #141414;
-    bottom: 0;
-    right: 0;
+.card-corner-bottom {
+    right: 5px;
+    bottom: 5px;
+    transform: rotate(180deg);
 }
 
 /* HOVER AND KEYBOARD FOCUS
-   Underlines other links when you hover. The dashed outline marks
-   the link you reach with the Tab key. */
+   Underlines the plain links on hover.
+   A dashed outline marks the link you reach with the Tab key. */
 .directory-bar a:hover:not([aria-current="page"]) {
     text-decoration: underline;
 }
@@ -216,7 +201,8 @@ body {
 }
 
 /* SMALL SCREENS
-   Moves the directory above the white panel and lets the links wrap. */
+   Moves the directory above the white panel and lets the links wrap.
+   Align-items centers the plain links alongside the taller Home card. */
 @media (max-width: 640px) {
     .page-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -226,6 +212,7 @@ body {
     .directory-bar {
         flex-direction: row;
         flex-wrap: wrap;
+        align-items: center;
         gap: 6px;
         padding-top: 0;
     }
