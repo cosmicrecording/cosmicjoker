@@ -1,6 +1,6 @@
 /* NIGHT SKY BACKGROUND
    Draws tiny white speckles on black.
-   Lower the percentages after the slash to dim the stars. */
+   Lower the percentages after the slash to dim the background stars. */
 body {
     min-height: 100vh;
     margin: 0;
@@ -57,7 +57,7 @@ body {
 
 /* TOP DIRECTORY
    The left margin pulls the menu toward the visible Joker.
-   The extra 10px moves the whole row left. Gap separates the links. */
+   Gap sets the distance between the links. */
 .directory-bar {
     position: relative;
     z-index: 2;
@@ -96,7 +96,7 @@ body {
 }
 
 /* HAND-DRAWN HOME BORDER
-   Draws the frame in white ink. Stroke-dasharray gives the line
+   Draws the frame in white ink. Stroke-dasharray gives the loop
    its uneven dashes, and rounded ends soften the marks. */
 .home-outline {
     position: absolute;
@@ -118,6 +118,55 @@ body {
 
 .home-sparks {
     stroke-width: 1.55;
+}
+
+/* TWINKLING CORNER STARS
+   Each star goes from soft white to its assigned color and back.
+   The delays spread the twinkles around the frame.
+   Increase 6s to slow the whole sequence down. */
+.home-sparks path {
+    animation: home-star-twinkle 6s ease-in-out infinite;
+}
+
+.home-sparks path:nth-child(1) {
+    --star-color: #f5ca62;
+}
+
+.home-sparks path:nth-child(2) {
+    --star-color: #82b8e0;
+    animation-delay: -4.5s;
+}
+
+.home-sparks path:nth-child(3) {
+    --star-color: #ed8278;
+    animation-delay: -3s;
+}
+
+.home-sparks path:nth-child(4) {
+    --star-color: #fff0cc;
+    animation-delay: -1.5s;
+}
+
+@keyframes home-star-twinkle {
+    0%,
+    24%,
+    100% {
+        stroke: #ffffff;
+        opacity: 0.75;
+    }
+
+    12% {
+        stroke: var(--star-color);
+        opacity: 1;
+    }
+}
+
+/* REDUCED MOTION
+   Keeps the stars steady for visitors who prefer less animation. */
+@media (prefers-reduced-motion: reduce) {
+    .home-sparks path {
+        animation: none;
+    }
 }
 
 /* HOVER AND KEYBOARD FOCUS
@@ -167,8 +216,7 @@ body {
 }
 
 /* SMALL SCREENS
-   Shrinks the Joker and restores the original menu offset on phones.
-   The tighter gap helps the links wrap beside the artwork. */
+   Shrinks the Joker and gives the menu room to wrap beside it. */
 @media (max-width: 600px) {
     .page-layout {
         --logo-width: clamp(140px, 34vw, 185px);
