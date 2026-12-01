@@ -1,7 +1,11 @@
+/* WEB FONT
+   Loads Bricolage Grotesque from Google Fonts.
+   The import belongs at the top so the name styles can use it. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap");
+
 /* NIGHT SKY BACKGROUND
-   Sets the near-black background and draws five layers of tiny dots.
-   Each layer repeats at a different size, so the dots rarely line up.
-   Lower the numbers after the slash in rgb() to dim the stars. */
+   Draws five layers of tiny stars on a near-black background.
+   Lower the percentages after the slash in rgb() to dim the stars. */
 body {
     min-height: 100vh;
     margin: 0;
@@ -20,7 +24,7 @@ body {
 
 /* HEADER LAYOUT
    Places the Joker and name boxes side by side near the left edge.
-   The last margin value before zero sets the space below the header. */
+   The 24px bottom margin sets the space before the directory and panel. */
 .studio-header {
     display: flex;
     align-items: center;
@@ -42,8 +46,8 @@ body {
 }
 
 /* NAME STACK
-   Puts Jack Carek below Cosmic Joker and lines up the boxes.
-   Gap sets the space between them. */
+   Places Jack Carek below Cosmic Joker and lines up the left edges.
+   Gap controls the space between the two boxes. */
 .name-stack {
     display: flex;
     flex-direction: column;
@@ -52,36 +56,37 @@ body {
 }
 
 /* SHARED NAME BOXES
-   Gives both names a white box and dark green lettering.
-   Margin zero removes the browser's default spacing around the names. */
+   Gives both names white backgrounds, dark green text, and the new font.
+   Arial is the fallback if Bricolage Grotesque is still loading. */
 .studio-name,
 .engineer-name {
     margin: 0;
     background-color: #ffffff;
     color: #20352b;
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
     line-height: 1.15;
 }
 
 /* STUDIO NAME
-   Makes Cosmic Joker the larger, bolder name.
-   Padding adds space between the lettering and the box edges. */
+   Uses the heaviest font weight for Cosmic Joker.
+   Padding adds room inside the white box. */
 .studio-name {
     padding: 8px 14px;
     font-size: clamp(22px, 5vw, 48px);
-    font-weight: 700;
+    font-weight: 800;
 }
 
 /* ENGINEER NAME
-   Sets the size of the smaller Jack Carek box.
-   The last clamp value sets its largest font size. */
+   Uses a regular font weight and a smaller size for Jack Carek. */
 .engineer-name {
     padding: 6px 12px;
     font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 400;
 }
 
 /* TWO-COLUMN PAGE LAYOUT
    Gives the directory a 140px column and the white panel the rest.
-   Gap sets the space between the two columns. */
+   Gap controls the space between the two columns. */
 .page-layout {
     display: grid;
     grid-template-columns: 140px minmax(0, 1fr);
@@ -93,20 +98,22 @@ body {
 }
 
 /* SIDE DIRECTORY
-   Stacks the links vertically. Top padding brings the first link
-   closer to the height of the heading in the white panel. */
+   Stacks the links vertically. Top padding lines up the directory
+   with the content inside the white panel. */
 .directory-bar {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 6px;
     padding-top: clamp(20px, 4vw, 40px);
 }
 
 /* DIRECTORY LINKS
-   Sets the links in cream. Underline offset leaves a little space
-   between the lettering and any underline. */
+   Sets the links in cream. Padding gives every link room for the frame
+   so the labels stay aligned when you move between pages. */
 .directory-bar a {
+    position: relative;
+    padding: 8px 12px;
     color: #f7f3e8;
     font-size: 1rem;
     line-height: 1.4;
@@ -114,27 +121,52 @@ body {
     text-underline-offset: 5px;
 }
 
-/* DIRECTORY LINK STATES
-   Gold underlines the current page, and hovering underlines a link.
-   The white outline shows which link you reached with the Tab key. */
-.directory-bar a:hover,
-.directory-bar a[aria-current="page"] {
+/* CURRENT PAGE: CONSTELLATION LINES
+   Draws a faint outline behind the stars. The inset leaves 3px
+   between the outer edge of the link and the outline. */
+.directory-bar a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgb(247 243 232 / 28%);
+    pointer-events: none;
+}
+
+/* CURRENT PAGE: CONSTELLATION STARS
+   Draws four bright corner stars and two smaller points along the edges.
+   The first star size controls the corners. The second controls the accents. */
+.directory-bar a[aria-current="page"]::after {
+    --corner-star: radial-gradient(circle, #fffdf6 0.8px, transparent 1.8px);
+    --small-star: radial-gradient(circle, #e7d7aa 0.55px, transparent 1.45px);
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        var(--corner-star) top left / 7px 7px no-repeat,
+        var(--corner-star) top right / 7px 7px no-repeat,
+        var(--corner-star) bottom left / 7px 7px no-repeat,
+        var(--corner-star) bottom right / 7px 7px no-repeat,
+        var(--small-star) 37% top / 7px 7px no-repeat,
+        var(--small-star) 70% bottom / 7px 7px no-repeat;
+}
+
+/* HOVER AND KEYBOARD FOCUS
+   Underlines links on hover. The dashed outline marks the link
+   you reach with the Tab key. */
+.directory-bar a:hover:not([aria-current="page"]) {
     text-decoration: underline;
 }
 
-.directory-bar a[aria-current="page"] {
-    text-decoration-color: #bca16b;
-    text-decoration-thickness: 2px;
-}
-
 .directory-bar a:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 4px;
+    outline: 2px dashed #ffffff;
+    outline-offset: 3px;
 }
 
 /* SHARED PAGE PANEL
-   Sets the white background and thin gold border.
-   Padding creates room inside, and min-height sets the minimum height. */
+   Sets the white background, thin gold border, and room inside.
+   Min-height sets the panel's minimum height. */
 .page-panel {
     box-sizing: border-box;
     min-height: 340px;
@@ -145,16 +177,18 @@ body {
 }
 
 /* PAGE TITLE
-   Sets the heading size and the space below it. */
+   Uses Bricolage Grotesque for the heading inside the white panel.
+   The bottom margin leaves space before the content below it. */
 .page-title {
     margin: 0 0 20px;
+    font-family: "Bricolage Grotesque", Arial, sans-serif;
     font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
     line-height: 1.15;
 }
 
 /* SMALL SCREENS
-   Moves the directory above the panel when there's less room.
-   The links wrap onto another line if needed. */
+   Moves the directory above the white panel and lets the links wrap. */
 @media (max-width: 640px) {
     .page-layout {
         grid-template-columns: minmax(0, 1fr);
@@ -164,7 +198,7 @@ body {
     .directory-bar {
         flex-direction: row;
         flex-wrap: wrap;
-        gap: 8px 18px;
+        gap: 6px;
         padding-top: 0;
     }
 }
