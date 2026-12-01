@@ -1,1 +1,49 @@
+body {
+    margin: 0;
+    background-color: #20352b;
+    color: #f7f3e8;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
+.studio-header {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 4vw, 32px);
+    max-width: 900px;
+    margin: 48px auto;
+    padding: 0 20px;
+}
+
+.studio-logo {
+    order: -1;
+    display: block;
+    width: clamp(85px, 23vw, 180px);
+    height: auto;
+    flex-shrink: 0;
+}
+
+.name-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.studio-name,
+.engineer-name {
+    margin: 0;
+    background-color: #ffffff;
+    color: #20352b;
+    line-height: 1.15;
+}
+
+.studio-name {
+    padding: 8px 14px;
+    font-size: clamp(22px, 5vw, 48px);
+    font-weight: 700;
+}
+
+.engineer-name {
+    padding: 6px 12px;
+    font-size: clamp(16px, 2.5vw, 22px);
+}
