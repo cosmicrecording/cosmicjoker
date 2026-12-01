@@ -1,5 +1,5 @@
 /* PAGE COLORS AND FONT
-   Sets the dark pine background and uses Arial throughout the page. */
+   Sets the dark pine background and uses Arial throughout the site. */
 body {
     margin: 0;
     background-color: #20352b;
@@ -8,9 +8,9 @@ body {
 }
 
 /* HEADER LAYOUT
-   Lines up the logo and name boxes side by side.
-   Change the horizontal padding to move the header closer to or farther
-   from the left edge. Gap controls the space between the logo and names. */
+   Lines up the logo and names side by side.
+   Padding sets the distance from the left edge.
+   Gap sets the space between the logo and the names. */
 .studio-header {
     display: flex;
     align-items: center;
@@ -21,8 +21,9 @@ body {
 }
 
 /* JOKER LOGO
-   Order places the logo on the left. The last value in clamp is its
-   maximum width. Height auto keeps the artwork in proportion. */
+   Order moves the logo to the left of the name boxes.
+   Its width scales with the screen up to 210px.
+   Height auto keeps the artwork in proportion. */
 .studio-logo {
     order: -1;
     display: block;
@@ -32,8 +33,8 @@ body {
 }
 
 /* NAME STACK
-   Places Jack Carek below Cosmic Joker and lines up the left edges
-   of their boxes. Gap controls the space between the two boxes. */
+   Puts Jack Carek below Cosmic Joker and aligns the left edges.
+   Gap controls the vertical space between the boxes. */
 .name-stack {
     display: flex;
     flex-direction: column;
@@ -42,8 +43,8 @@ body {
 }
 
 /* SHARED NAME BOX STYLES
-   Gives both names a white background and dark green text.
-   Margin zero removes the browser's default spacing around the names. */
+   Gives both names a white box and dark green text.
+   Margin zero removes the browser's default spacing around each name. */
 .studio-name,
 .engineer-name {
     margin: 0;
@@ -53,8 +54,8 @@ body {
 }
 
 /* STUDIO NAME
-   Makes Cosmic Joker large and bold. Padding adds room inside the box.
-   The font size scales from 22px on small screens to at most 48px. */
+   Makes Cosmic Joker the larger, bolder name.
+   Padding adds breathing room inside its white box. */
 .studio-name {
     padding: 8px 14px;
     font-size: clamp(22px, 5vw, 48px);
@@ -62,9 +63,34 @@ body {
 }
 
 /* ENGINEER NAME
-   Gives Jack Carek a smaller box. Adjust padding for more room inside
-   the box, or change the last clamp value to adjust the maximum type size. */
+   Gives Jack Carek the smaller white box.
+   The last clamp value sets the largest font size. */
 .engineer-name {
     padding: 6px 12px;
     font-size: clamp(16px, 2.5vw, 22px);
+}
+
+/* SHARED PAGE PANEL
+   Centers the white panel and leaves green margins on smaller screens.
+   Max-width caps it at 960px, including the padding and border.
+   Min-height gives it some depth while the page has little content. */
+.page-panel {
+    box-sizing: border-box;
+    width: calc(100% - 40px);
+    max-width: 960px;
+    min-height: 340px;
+    margin: 0 auto 48px;
+    padding: clamp(20px, 4vw, 40px);
+    background-color: #ffffff;
+    color: #20352b;
+    border: 2px solid #bca16b;
+}
+
+/* PAGE TITLE
+   Styles the heading inside each white panel.
+   The bottom margin adds space before the page content. */
+.page-title {
+    margin: 0 0 20px;
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.15;
 }
