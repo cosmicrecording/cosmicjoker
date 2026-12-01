@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
     <!-- PAGE SETUP
-         Names the browser tab and lets the layout fit phone screens. -->
+         Names the browser tab and fits the page to phone screens. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Recordings | Cosmic Joker</title>
 
     <!-- SHARED ASSETS
-         The slash starts at the site root so these work from this folder. -->
+         Loads the eyes favicon and the stylesheet from the site root. -->
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <!-- PAGE LAYOUT
-         Gives the header and the white panel the same outer edges. -->
+         Lines up the header with the white content panel. -->
     <div class="page-layout">
         <header class="studio-header">
             <!-- JOKER LOGO
-                 The stylesheet sizes the illustration and lets it overlap the panel. -->
+                 Clicking the Joker takes visitors back to Home. -->
             <a class="studio-logo-link" href="/" aria-label="Cosmic Joker home">
                 <img class="studio-logo"
                      src="/images/logos/cosmic-joker-logo.png"
@@ -27,13 +27,15 @@
             </a>
 
             <!-- DIRECTORY
-                 Aria-current marks the link for the page you're viewing. -->
+                 Aria-current identifies Recordings as the selected page. -->
             <nav class="directory-bar" aria-label="Main navigation">
                 <a href="/">Home</a>
+
                 <a class="constellation-link" href="/recordings/" aria-current="page">
                     <span>Recordings</span>
-                    <!-- CURRENT PAGE FRAME
-                         The dashed loop and four stars use the shared CSS. -->
+
+                    <!-- ACTIVE LINK OUTLINE
+                         Draws the dashed loop and its four twinkling stars. -->
                     <svg class="home-outline" viewBox="0 0 112 48"
                          aria-hidden="true" focusable="false">
                         <path class="home-loop"
@@ -48,15 +50,16 @@
                         </g>
                     </svg>
                 </a>
+
                 <a href="/equipment/">Equipment</a>
-                <a href="/contact/">Contact</a>
+                <a href="/about/">About</a>
             </nav>
         </header>
 
         <!-- WHITE CONTENT PANEL
-             Add recordings content inside this main element. -->
+             Album covers, credits, and project links will go here. -->
         <main class="page-panel" aria-label="Recordings">
-            <!-- Page content goes here. -->
+            <!-- Recordings content goes here. -->
         </main>
     </div>
 </body>
