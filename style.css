@@ -96,11 +96,11 @@ body {
 }
 
 /* HAND-DRAWN HOME BORDER
-   Fits the drawing around the label. Stroke-dasharray gives both
-   the white loop and the colored trail the same uneven dash lengths.
-   Change 8s to slow or speed up the entire animation together. */
+   Fits the drawing around the label. Both the white loop and colored
+   trail use the same uneven dashes. Orbit-time sets the lap speed. */
 .home-outline {
     --orbit-time: 8s;
+    --trail-length: 23;
     --star-gold: #f5ca62;
     --star-blue: #82b8e0;
     --star-ivory: #fff0cc;
@@ -110,6 +110,7 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
+    overflow: visible;
     fill: none;
     stroke: #ffffff;
     stroke-linecap: round;
@@ -128,60 +129,61 @@ body {
 }
 
 /* MOVING COLOR WINDOW
-   Reveals the colored dashes along 13 percent of the outline at once.
-   The window travels one full lap, starting at the top-left star. */
+   Reveals 23 percent of the loop at a time. Change trail-length
+   above to make the colored section longer or shorter. */
 .home-trail-window {
     stroke: #ffffff;
-    stroke-width: 4;
-    stroke-dasharray: 13 87;
+    stroke-width: 6;
+    stroke-dasharray: var(--trail-length) calc(100 - var(--trail-length));
     animation: home-trail-travel var(--orbit-time) linear infinite;
 }
 
 @keyframes home-trail-travel {
     from {
-        stroke-dashoffset: 13;
+        stroke-dashoffset: var(--trail-length);
     }
 
     to {
-        stroke-dashoffset: -87;
+        stroke-dashoffset: calc(var(--trail-length) - 100);
     }
 }
 
 /* TRAIL COLORS
-   Blends to the next color as the trail travels between corners.
-   The percentages match where the trail reaches each star. */
+   Draws thicker colored dashes with a small matching glow.
+   The colors blend as the front of the trail goes around the corners. */
 .home-color-trail {
-    stroke-width: 1.8;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 1.5px currentColor);
     animation: home-trail-color var(--orbit-time) linear infinite;
 }
 
 @keyframes home-trail-color {
     0%,
     100% {
-        stroke: var(--star-gold);
+        color: var(--star-gold);
     }
 
     37% {
-        stroke: var(--star-blue);
+        color: var(--star-blue);
     }
 
     50% {
-        stroke: var(--star-ivory);
+        color: var(--star-ivory);
     }
 
     87% {
-        stroke: var(--star-coral);
+        color: var(--star-coral);
     }
 }
 
 /* CORNER STARS
-   Each star uses the same clock as the trail. Its delay lines up
-   the brightest moment with the trail arriving at that corner. */
-.home-sparks {
-    stroke-width: 1.55;
-}
-
+   Each delay times a star to the arrival of the trail.
+   The 12% mark holds the bright glow for just under a second. */
 .home-sparks path {
+    color: #ffffff;
+    stroke: currentColor;
+    stroke-width: 1.55;
     animation: home-star-light var(--orbit-time) linear infinite;
     animation-delay: calc(var(--orbit-time) * var(--star-phase));
 }
@@ -208,20 +210,23 @@ body {
 
 @keyframes home-star-light {
     0%,
+    12%,
     100% {
-        stroke: var(--star-color);
-        stroke-width: 2.15;
+        color: var(--star-color);
+        stroke-width: 2.65;
+        filter: drop-shadow(0 0 2.5px currentColor);
     }
 
-    8%,
-    96% {
-        stroke: #ffffff;
+    20%,
+    97% {
+        color: #ffffff;
         stroke-width: 1.55;
+        filter: drop-shadow(0 0 0 transparent);
     }
 }
 
 /* REDUCED MOTION
-   Shows the steady hand-drawn outline when visitors ask for less motion. */
+   Shows the steady white drawing for visitors who prefer less motion. */
 @media (prefers-reduced-motion: reduce) {
     .home-trail-window,
     .home-color-trail,
