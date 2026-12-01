@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- PAGE SETUP
-         Sets the tab title and lets the layout fit phone screens. -->
+         Sets the browser tab title and lets the layout fit phone screens. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cosmic Joker</title>
@@ -12,58 +12,66 @@
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
 
     <!-- SHARED STYLESHEET
-         Loads the background, logo sizing, directory, and panel styles. -->
+         Loads the star field, fonts, and two-column layout. -->
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <!-- STUDIO HEADER
-         Uses the illustrated Joker as the header. Clicking it goes home. -->
-    <header class="studio-header">
-        <a class="studio-logo-link" href="/" aria-label="Cosmic Joker home">
-            <img
-                class="studio-logo"
-                src="/images/logos/cosmic-joker-logo.png"
-                alt="Cosmic Joker illustrated logo"
-                width="290">
-        </a>
-    </header>
-
     <!-- PAGE LAYOUT
-         Puts the directory on the left and the white panel on the right. -->
+         Splits the page into a left column and a main content column. -->
     <div class="page-layout">
 
-        <!-- DIRECTORY
-             Aria-current marks Home as the current page.
-             The drawing is decorative, so screen readers hear just Home. -->
-        <nav class="directory-bar" aria-label="Main navigation">
-            <a class="constellation-link" href="/" aria-current="page">
-                <span>Home</span>
+        <!-- LEFT COLUMN
+             Keeps the Joker directly above the directory. -->
+        <div class="studio-sidebar">
+            <header class="studio-header">
+                <a class="studio-logo-link" href="/" aria-label="Cosmic Joker home">
+                    <img
+                        class="studio-logo"
+                        src="/images/logos/cosmic-joker-logo.png"
+                        alt="Cosmic Joker illustrated logo"
+                        width="290">
+                </a>
+            </header>
 
-                <!-- HOME OUTLINE
-                     One uneven dashed loop and four little doodled stars. -->
-                <svg class="home-outline" viewBox="0 0 112 48"
-                     aria-hidden="true" focusable="false">
-                    <path class="home-loop"
-                          d="M10 9 Q30 5 51 8 T101 8
-                             Q106 23 101 40 Q79 44 58 41
-                             T10 40 Q6 27 10 9 Z" />
-                    <g class="home-sparks">
-                        <path d="M9 2 L11 15 M3 10 L17 7 M5 5 L14 13" />
-                        <path d="M102 3 L100 14 M96 7 L107 10 M98 12 L105 5" />
-                        <path d="M9 34 L11 46 M4 40 L16 39 M6 36 L14 44" />
-                        <path d="M101 33 L100 47 M94 41 L108 39 M96 36 L105 44" />
-                    </g>
-                </svg>
-            </a>
-            <a href="/recording/">Recordings</a>
-            <a href="/equipment/">Equipment</a>
-            <a href="/contact/">Contact</a>
-        </nav>
+            <!-- DIRECTORY
+                 Aria-current marks Home as the current page.
+                 The drawing is decorative, so screen readers hear just Home. -->
+            <nav class="directory-bar" aria-label="Main navigation">
+                <a class="constellation-link" href="/" aria-current="page">
+                    <span>Home</span>
 
-        <!-- PAGE CONTENT
-             Everything inside <main> appears in the white panel. -->
-        <main class="page-panel">
+                    <!-- HOME OUTLINE
+                         One uneven dashed loop and four little doodled stars. -->
+                    <svg class="home-outline" viewBox="0 0 112 48"
+                         aria-hidden="true" focusable="false">
+                        <path class="home-loop"
+                              d="M10 9 Q30 5 51 8 T101 8
+                                 Q106 23 101 40 Q79 44 58 41
+                                 T10 40 Q6 27 10 9 Z" />
+                        <g class="home-sparks">
+                            <path d="M9 2 L11 15 M3 10 L17 7 M5 5 L14 13" />
+                            <path d="M102 3 L100 14 M96 7 L107 10 M98 12 L105 5" />
+                            <path d="M9 34 L11 46 M4 40 L16 39 M6 36 L14 44" />
+                            <path d="M101 33 L100 47 M94 41 L108 39 M96 36 L105 44" />
+                        </g>
+                    </svg>
+                </a>
+
+                <a href="/recording/">Recordings</a>
+                <a href="/equipment/">Equipment</a>
+                <a href="/contact/">Contact</a>
+            </nav>
+        </div>
+
+        <!-- MAIN CONTENT
+             The heading sits on the black background above the white panel.
+             Put album art, photos, or other page content inside the panel. -->
+        <main class="page-content">
             <h1 class="page-title">Cosmic Joker</h1>
+
+            <div class="page-panel">
+                <!-- Homepage content goes here. -->
+            </div>
         </main>
 
     </div>
