@@ -1,10 +1,10 @@
 /* WEB FONT
-   Loads Bricolage Grotesque for the studio names and page headings. */
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap");
+   Loads Bricolage Grotesque for headings inside the white panel. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&display=swap");
 
 /* NIGHT SKY BACKGROUND
-   Draws small, faint pinpricks of light on a black background.
-   Lower the percentages after the slash to dim individual star layers. */
+   Draws tiny white speckles on black.
+   Lower the percentages after the slash to make the speckles fainter. */
 body {
     min-height: 100vh;
     margin: 0;
@@ -19,142 +19,61 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* BACKGROUND DRAWINGS
-   Keeps both constellations behind the content and out of the way of clicks.
-   Opacity controls how brightly the drawings show through. */
-.sky-drawings {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
+/* SHARED PAGE WIDTH
+   Gives the header and the layout below it the same left edge.
+   The 40px leaves a 20px margin on each side of narrow screens. */
+.studio-header,
+.page-layout {
+    width: calc(100% - 40px);
+    max-width: 1140px;
+    margin-inline: auto;
 }
 
-.sky-drawing {
-    position: absolute;
-    display: block;
-    height: auto;
-    color: #ffffff;
-    opacity: 0.48;
-}
-
-.big-dipper {
-    top: 18px;
-    right: 23vw;
-    width: clamp(120px, 15vw, 210px);
-}
-
-.orion {
-    top: 82px;
-    right: 4vw;
-    width: clamp(95px, 12vw, 170px);
-}
-
-/* CONSTELLATION INK
-   Makes the connecting lines fainter than the individual stars.
-   Rounded line ends soften the pencil-like strokes. */
-.sky-line,
-.sky-spark {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.15;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.sky-line {
-    opacity: 0.5;
-}
-
-.sky-dots {
-    fill: currentColor;
-}
-
-/* HEADER LAYOUT
-   Places the logo and names side by side, above the background drawings.
-   The 24px bottom margin sets the space before the directory and panel. */
+/* STUDIO HEADER
+   The top margin gives the Joker room above it.
+   The bottom margin sets the gap before the directory and panel. */
 .studio-header {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: clamp(14px, 4vw, 32px);
-    max-width: 900px;
-    margin: 48px 0 24px;
-    padding: 0 20px;
+    margin-top: 24px;
+    margin-bottom: 16px;
 }
 
 /* JOKER LOGO
-   Order puts the logo on the left. The last clamp value caps its width.
-   Height auto keeps the artwork in proportion. */
-.studio-logo {
-    order: -1;
+   Makes the logo itself a home link.
+   The last value in clamp caps its width at 290px. */
+.studio-logo-link {
     display: block;
-    width: clamp(85px, 25vw, 210px);
+    width: clamp(180px, 32vw, 290px);
+}
+
+.studio-logo {
+    display: block;
+    width: 100%;
     height: auto;
-    flex-shrink: 0;
-}
-
-/* NAME STACK
-   Places Jack Carek below Cosmic Joker and lines up the boxes. */
-.name-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-}
-
-/* SHARED NAME BOXES
-   Gives both names white boxes, dark green text, and Bricolage type. */
-.studio-name,
-.engineer-name {
-    margin: 0;
-    background-color: #ffffff;
-    color: #20352b;
-    font-family: "Bricolage Grotesque", Arial, sans-serif;
-    line-height: 1.15;
-}
-
-/* STUDIO NAME
-   Sets the larger, heavier lettering for Cosmic Joker. */
-.studio-name {
-    padding: 8px 14px;
-    font-size: clamp(22px, 5vw, 48px);
-    font-weight: 800;
-}
-
-/* ENGINEER NAME
-   Sets the smaller, regular-weight lettering for Jack Carek. */
-.engineer-name {
-    padding: 6px 12px;
-    font-size: clamp(16px, 2.5vw, 22px);
-    font-weight: 400;
 }
 
 /* TWO-COLUMN PAGE LAYOUT
-   Gives the directory a 140px column and the white panel the rest.
-   Position relative keeps both above the background. */
+   Gives the directory a 140px column and the panel the remaining room.
+   Gap sets the distance between the two columns. */
 .page-layout {
-    position: relative;
     display: grid;
     grid-template-columns: 140px minmax(0, 1fr);
     align-items: start;
     gap: clamp(20px, 4vw, 40px);
-    width: calc(100% - 40px);
-    max-width: 1140px;
-    margin: 0 auto 48px;
+    margin-bottom: 48px;
 }
 
 /* SIDE DIRECTORY
-   Stacks the links and starts them near the white panel heading. */
+   Stacks the links directly below the logo.
+   Gap controls the space between links. */
 .directory-bar {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
-    padding-top: clamp(20px, 4vw, 40px);
 }
 
 /* DIRECTORY LINKS
-   Sets the labels in cream and gives them space to click or tap. */
+   Sets the labels in cream and leaves room around them to click or tap. */
 .directory-bar a {
     padding: 10px 17px;
     color: #f7f3e8;
@@ -165,8 +84,8 @@ body {
 }
 
 /* CURRENT HOME LINK
-   Centers Home inside the drawing. The black face keeps background
-   stars out of the lettering so the little frame is easy to read. */
+   Centers Home inside its hand-drawn frame.
+   The black face keeps background speckles out of the lettering. */
 .directory-bar .constellation-link {
     position: relative;
     display: grid;
@@ -180,8 +99,8 @@ body {
 }
 
 /* HAND-DRAWN HOME BORDER
-   Fits the drawing around Home. Stroke-dasharray sets the length
-   and spacing of the dashes. Rounded ends soften each mark. */
+   Fits the drawing around Home. Stroke-dasharray gives the loop
+   its uneven dash lengths. Rounded ends soften each mark. */
 .home-outline {
     position: absolute;
     inset: 0;
@@ -205,19 +124,20 @@ body {
 }
 
 /* HOVER AND KEYBOARD FOCUS
-   Underlines the other links on hover. The solid outline marks
-   the link you reach with the Tab key. */
+   Underlines the other directory links on hover.
+   A white outline shows which link you've reached with the Tab key. */
 .directory-bar a:hover:not([aria-current="page"]) {
     text-decoration: underline;
 }
 
-.directory-bar a:focus-visible {
+.directory-bar a:focus-visible,
+.studio-logo-link:focus-visible {
     outline: 2px solid #ffffff;
     outline-offset: 3px;
 }
 
 /* SHARED PAGE PANEL
-   Sets the white content area and its thin, solid gold border. */
+   Sets the white content area, inner spacing, and thin gold border. */
 .page-panel {
     box-sizing: border-box;
     min-height: 340px;
@@ -238,23 +158,8 @@ body {
 }
 
 /* SMALL SCREENS
-   Moves the directory above the panel and softens the sky drawings
-   where they sit closer to the header and navigation. */
+   Puts the directory above the white panel and lets the links wrap. */
 @media (max-width: 640px) {
-    .sky-drawing {
-        opacity: 0.25;
-    }
-
-    .big-dipper {
-        top: 6px;
-        right: 22vw;
-    }
-
-    .orion {
-        top: 82px;
-        right: 8px;
-    }
-
     .page-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
@@ -264,6 +169,5 @@ body {
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
-        padding-top: 0;
     }
 }
