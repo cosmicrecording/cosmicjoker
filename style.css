@@ -1,17 +1,16 @@
 /* PAGE COLORS AND FONT
-   Sets the warm paper background and near-black Arial text.
-   Change background-color here to try a different color for the page. */
+   Sets the main page to white with near-black Arial text. */
 body {
     min-height: 100vh;
     margin: 0;
-    background-color: #f5f0e6;
+    background-color: #ffffff;
     color: #151515;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 /* TWO-COLUMN PAGE LAYOUT
    Reserves the left column for the logo and menu.
-   The 20px side margins leave a little space at the edge of the screen. */
+   The 20px side margins leave space at the edge of the screen. */
 .page-layout {
     display: grid;
     grid-template-columns: clamp(190px, 22vw, 270px) minmax(0, 1fr);
@@ -23,8 +22,8 @@ body {
 }
 
 /* LEFT COLUMN
-   Centers the menu under the circle.
-   Gap sets the distance from the circle to the top of the menu. */
+   Centers the menu underneath the Joker.
+   Gap sets the distance from the ring to the top of the menu. */
 .studio-sidebar {
     display: flex;
     flex-direction: column;
@@ -36,10 +35,11 @@ body {
     width: 100%;
 }
 
-/* CIRCULAR LOGO FRAME
-   Draws the black ring and fills it with dusty blue.
-   Change background-color here to try a different color inside the circle. */
+/* HAND-DRAWN LOGO RING
+   Fills the circle with pine green. Slightly different border widths
+   and curves give the ring the uneven look of a pen line. */
 .studio-logo-link {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -47,14 +47,27 @@ body {
     width: 100%;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border: 2px solid #151515;
-    border-radius: 50%;
-    background-color: #c5d7da;
+    border: solid #151515;
+    border-width: 2px 1px 2px 3px;
+    border-radius: 49% 51% 48% 52% / 51% 48% 52% 49%;
+    background-color: #20352b;
+}
+
+/* SECOND PEN LINE
+   Adds a faint trace just inside the ring. The different inset values
+   let it drift closer to the outer edge in some places. */
+.studio-logo-link::after {
+    position: absolute;
+    inset: 2px 4px 5px 2px;
+    border: 1px solid rgb(0 0 0 / 42%);
+    border-radius: 51% 49% 52% 48% / 48% 52% 49% 51%;
+    content: "";
+    pointer-events: none;
 }
 
 /* JOKER ARTWORK
    Displays the PNG slightly larger to account for its transparent margins.
-   Adjust width to change how much room the artwork takes up in the circle. */
+   Adjust width to change how much room the drawing takes up in the circle. */
 .studio-logo {
     display: block;
     flex-shrink: 0;
@@ -122,7 +135,7 @@ body {
 
 /* HOVER AND KEYBOARD FOCUS
    Underlines the other links on hover.
-   A black outline shows which link you've reached with the Tab key. */
+   A black outline marks the link you've reached with the Tab key. */
 .directory-bar a:hover:not([aria-current="page"]) {
     text-decoration: underline;
 }
@@ -140,7 +153,7 @@ body {
 }
 
 /* SMALL SCREENS
-   Stacks the sidebar above the content and makes the logo smaller.
+   Stacks the sidebar above the content and caps the logo at 210px.
    The menu stays directly underneath the circle. */
 @media (max-width: 640px) {
     .page-layout {
