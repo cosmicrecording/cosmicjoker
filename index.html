@@ -12,69 +12,24 @@
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
 
     <!-- SHARED STYLESHEET
-         Loads the fonts, night sky, and page layout. -->
+         Loads the background, logo sizing, directory, and panel styles. -->
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <!-- BACKGROUND CONSTELLATIONS
-         Draws Orion and the Big Dipper behind the page. The path draws
-         the connecting lines. The circles mark the individual stars. -->
-    <div class="sky-drawings" aria-hidden="true">
-        <svg class="sky-drawing big-dipper" viewBox="0 0 180 112" focusable="false">
-            <!-- BIG DIPPER: CURVED HANDLE AND FOUR-STAR BOWL -->
-            <path class="sky-line"
-                  d="M16 44 Q30 34 45 33 Q60 31 72 39 L98 52
-                     Q124 55 150 64 L141 99 L104 89 Z" />
-            <g class="sky-dots">
-                <circle cx="16" cy="44" r="2.4" />
-                <circle cx="45" cy="33" r="2.1" />
-                <circle cx="72" cy="39" r="2.3" />
-                <circle cx="98" cy="52" r="2.6" />
-                <circle cx="150" cy="64" r="2.5" />
-                <circle cx="141" cy="99" r="2.2" />
-                <circle cx="104" cy="89" r="2" />
-            </g>
-            <path class="sky-spark" d="M150 58 L150 70 M145 64 L155 64" />
-        </svg>
-
-        <svg class="sky-drawing orion" viewBox="0 0 130 160" focusable="false">
-            <!-- ORION: SHOULDERS, THREE BELT STARS, FEET, AND SWORD -->
-            <path class="sky-line"
-                  d="M25 28 Q51 20 75 24 L76 77 L61 83 L46 89 L25 28
-                     M46 89 L39 139 M76 77 L106 124
-                     M61 83 L65 99 L69 113" />
-            <g class="sky-dots">
-                <circle cx="25" cy="28" r="2.9" />
-                <circle cx="75" cy="24" r="2.2" />
-                <circle cx="46" cy="89" r="2.1" />
-                <circle cx="61" cy="83" r="2.2" />
-                <circle cx="76" cy="77" r="2.1" />
-                <circle cx="39" cy="139" r="2.2" />
-                <circle cx="106" cy="124" r="2.9" />
-                <circle cx="65" cy="99" r="1.4" />
-                <circle cx="69" cy="113" r="1.5" />
-            </g>
-            <path class="sky-spark" d="M104 117 L108 131 M100 125 L112 123" />
-        </svg>
-    </div>
-
     <!-- STUDIO HEADER
-         Holds the illustrated Joker and the two white name boxes. -->
+         Uses the illustrated Joker as the header. Clicking it goes home. -->
     <header class="studio-header">
-        <div class="name-stack">
-            <h1 class="studio-name">Cosmic Joker</h1>
-            <p class="engineer-name">Jack Carek</p>
-        </div>
-
-        <img
-            class="studio-logo"
-            src="/images/logos/cosmic-joker-logo.png"
-            alt="Cosmic Joker illustrated character"
-            width="200">
+        <a class="studio-logo-link" href="/" aria-label="Cosmic Joker home">
+            <img
+                class="studio-logo"
+                src="/images/logos/cosmic-joker-logo.png"
+                alt="Cosmic Joker illustrated logo"
+                width="290">
+        </a>
     </header>
 
     <!-- PAGE LAYOUT
-         Groups the directory and white panel so they can sit side by side. -->
+         Puts the directory on the left and the white panel on the right. -->
     <div class="page-layout">
 
         <!-- DIRECTORY
@@ -108,7 +63,7 @@
         <!-- PAGE CONTENT
              Everything inside <main> appears in the white panel. -->
         <main class="page-panel">
-            <h2 class="page-title">Cosmic Joker</h2>
+            <h1 class="page-title">Cosmic Joker</h1>
         </main>
 
     </div>
