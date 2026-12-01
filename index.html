@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- PAGE SETUP
-         Sets the browser tab title and lets the layout fit phone screens. -->
+         Sets the tab title and lets the layout fit phone screens. -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cosmic Joker</title>
@@ -12,16 +12,16 @@
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
 
     <!-- SHARED STYLESHEET
-         Loads the star field, sidebar, and borders. -->
+         Loads the white background, circular logo, and menu styles. -->
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <!-- PAGE LAYOUT
-         Puts the Joker and menu on the left and the large frame on the right. -->
+         Groups the logo and menu on the left, with open space on the right. -->
     <div class="page-layout">
 
         <!-- LEFT COLUMN
-             Keeps the illustrated Joker above the bordered menu. -->
+             Stacks the circular logo above the directory. -->
         <div class="studio-sidebar">
             <header class="studio-header">
                 <a class="studio-logo-link" href="/" aria-label="Cosmic Joker home">
@@ -35,13 +35,13 @@
 
             <!-- DIRECTORY
                  Aria-current marks Home as the current page.
-                 The drawing is decorative, so screen readers hear just Home. -->
+                 The outline is decorative, so screen readers hear just Home. -->
             <nav class="directory-bar" aria-label="Main navigation">
                 <a class="constellation-link" href="/" aria-current="page">
                     <span>Home</span>
 
                     <!-- HOME OUTLINE
-                         One uneven dashed loop and four little doodled stars. -->
+                         Draws the uneven dashed loop and four little stars. -->
                     <svg class="home-outline" viewBox="0 0 112 48"
                          aria-hidden="true" focusable="false">
                         <path class="home-loop"
@@ -64,9 +64,8 @@
         </div>
 
         <!-- MAIN CONTENT
-             Future album art, photos, and text go inside the dashed frame.
-             The label identifies this area to screen readers. -->
-        <main class="page-panel" aria-label="Homepage content">
+             Album art, photos, and other homepage content can go here. -->
+        <main class="page-content" aria-label="Homepage content">
             <!-- Homepage content goes here. -->
         </main>
 
