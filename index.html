@@ -12,16 +12,16 @@
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
 
     <!-- SHARED STYLESHEET
-         Loads the star field, fonts, and two-column layout. -->
+         Loads the star field, sidebar, and borders. -->
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <!-- PAGE LAYOUT
-         Splits the page into a left column and a main content column. -->
+         Puts the Joker and menu on the left and the large frame on the right. -->
     <div class="page-layout">
 
         <!-- LEFT COLUMN
-             Keeps the Joker directly above the directory. -->
+             Keeps the illustrated Joker above the bordered menu. -->
         <div class="studio-sidebar">
             <header class="studio-header">
                 <a class="studio-logo-link" href="/" aria-label="Cosmic Joker home">
@@ -64,14 +64,10 @@
         </div>
 
         <!-- MAIN CONTENT
-             The heading sits on the black background above the white panel.
-             Put album art, photos, or other page content inside the panel. -->
-        <main class="page-content">
-            <h1 class="page-title">Cosmic Joker</h1>
-
-            <div class="page-panel">
-                <!-- Homepage content goes here. -->
-            </div>
+             Future album art, photos, and text go inside the dashed frame.
+             The label identifies this area to screen readers. -->
+        <main class="page-panel" aria-label="Homepage content">
+            <!-- Homepage content goes here. -->
         </main>
 
     </div>
