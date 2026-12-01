@@ -17,7 +17,7 @@ body {
 
 /* SHARED PAGE WIDTH
    Centers the header and white panel together.
-   The 960px cap brings the panel edges inward on desktop. */
+   The 960px cap sets their maximum width on desktop. */
 .page-layout {
     width: calc(100% - 48px);
     max-width: 960px;
@@ -25,40 +25,41 @@ body {
 }
 
 /* TOP HEADER
-   Lines up the bottom of the Joker with the menu beside it.
-   The 6px bottom margin tucks the white panel just below the menu. */
+   Lines up the bottom of the Joker with the menu.
+   The 6px bottom margin tucks the panel just below the menu. */
 .studio-header {
     display: flex;
     align-items: flex-end;
-    gap: clamp(12px, 3vw, 32px);
+    gap: 0;
     margin-bottom: 6px;
 }
 
 /* JOKER LOGO
-   Lets the transparent artwork sit directly on the star field.
-   The last clamp value sets the logo's maximum width. */
+   Caps the logo at 185px. The small downward shift helps the
+   artwork sit near the panel despite the PNG's transparent margins. */
 .studio-logo-link {
     display: block;
     flex-shrink: 0;
-    width: clamp(120px, 18vw, 210px);
+    width: clamp(110px, 16vw, 185px);
 }
 
 .studio-logo {
     display: block;
     width: 100%;
     height: auto;
-    /* Moves the drawing down within the space left by its transparent edge. */
     transform: translateY(10%);
 }
 
 /* TOP DIRECTORY
-   Runs the menu horizontally and wraps the links when space gets tight.
-   The second gap value sets the space between links on the same row. */
+   Runs the links across the header and lets them wrap when needed.
+   The negative left margin uses some of the PNG's empty side padding
+   to bring Home closer to the visible artwork. */
 .directory-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 8px;
+    margin-inline-start: -12px;
 }
 
 /* DIRECTORY LINKS
@@ -126,8 +127,8 @@ body {
 }
 
 /* WHITE CONTENT PANEL
-   Gives the page a white space for text and images.
-   Min-height sets the starting height. Padding adds room inside. */
+   Gives the page a white space for photos and text.
+   Min-height sets its starting height. Padding adds room inside. */
 .page-panel {
     box-sizing: border-box;
     min-height: 340px;
@@ -136,8 +137,30 @@ body {
     color: #151515;
 }
 
+/* SESSION PHOTO AND CAPTION
+   Lets the photo shrink on phones and keeps its original proportions.
+   The serif caption sits a little below the image. */
+.session-photo {
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.session-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.session-photo figcaption {
+    margin-top: 10px;
+    color: #444444;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
 /* SMALL SCREENS
-   Moves the menu underneath the Joker and keeps it close to the panel. */
+   Stacks the menu below the Joker and resets the desktop nudges. */
 @media (max-width: 600px) {
     .page-layout {
         width: calc(100% - 32px);
@@ -151,5 +174,9 @@ body {
 
     .studio-logo {
         transform: none;
+    }
+
+    .directory-bar {
+        margin-inline-start: 0;
     }
 }
