@@ -1,1 +1,125 @@
+/* PORTFOLIO HEADING
+   Sets the main title on the archive and each project page. */
+.portfolio-title {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    line-height: 1.15;
+}
+
+/* RELEASE YEARS
+   Separates each year with a little white space and a fine rule. */
+.release-year {
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid #dedbd6;
+}
+
+.release-year h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+}
+
+/* COVER GRID
+   Shows four releases per row on desktop. New rows appear as you
+   add releases. The smaller screen rules below use fewer columns. */
+.release-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+}
+
+/* RELEASE COVER AND TITLE
+   Keeps the covers square and makes the artwork and title one link. */
+.release-title {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.25;
+}
+
+.release-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.release-link:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.release-link:focus-visible {
+    outline: 2px solid #151515;
+    outline-offset: 4px;
+}
+
+.release-cover,
+.project-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.release-cover {
+    margin-bottom: 0.65rem;
+}
+
+/* ARTIST AND CREDIT LINES
+   Shows whose record it is and what you did, directly below each cover. */
+.release-artist,
+.release-credit,
+.project-artist {
+    margin: 0.3rem 0 0;
+    line-height: 1.4;
+}
+
+.release-credit {
+    color: #4d4b47;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* PROJECT PAGE
+   Gives the cover and full credits their own columns when there's room. */
+.project-back {
+    margin: 0 0 1.25rem;
+}
+
+.project-back a {
+    color: inherit;
+}
+
+.project-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    align-items: start;
+}
+
+/* MEDIUM SCREENS
+   Fits three cover columns when four would feel cramped. */
+@media (max-width: 850px) {
+    .release-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* SMALL SCREENS
+   Gives covers room on phones and stacks the full project details. */
+@media (max-width: 640px) {
+    .release-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 380px) {
+    .release-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
 
