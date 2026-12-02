@@ -1,3 +1,7 @@
+/* WORDMARK FONT
+   Loads the bold style used for the studio name. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&display=swap");
+
 /* NIGHT SKY BACKGROUND
    Draws tiny white speckles on black.
    Lower the percentages after the slash to dim the background stars. */
@@ -55,182 +59,38 @@ body {
     transform: translateX(-22%);
 }
 
-/* TOP DIRECTORY
-   The left margin pulls the menu toward the visible Joker.
-   Gap sets the distance between the links. */
-.directory-bar {
+/* TITLE AND MENU POSITION
+   Keeps the title and directory together beside the Joker.
+   The negative margin accounts for the empty edge of the logo image. */
+.header-directory {
     position: relative;
     z-index: 2;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(8px, 1.7vw, 20px);
     min-width: 0;
-    gap: 4px 8px;
     margin-inline-start: calc(var(--logo-width) * -0.28 - 10px);
 }
 
-/* DIRECTORY LINKS
-   Uses regular-weight Arial and warm white text against the sky. */
-.directory-bar a {
-    padding: 5px 9px;
+/* RAINBOW STUDIO NAME
+   Clips a colored gradient to the letters. Change the hex colors below
+   to adjust the rainbow. The plain cream color is a fallback. */
+.studio-wordmark {
+    margin: 0;
+    padding-inline-start: 9px;
     color: #f7f3e8;
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.4;
-    text-decoration: none;
-    text-underline-offset: 5px;
+    font-family: "Bricolage Grotesque", Arial, Helvetica, sans-serif;
+    font-size: clamp(22px, 5.6vw, 60px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
 }
 
-/* CURRENT HOME LINK
-   Centers Home inside the hand-drawn frame. The black fill
-   keeps background speckles away from the lettering. */
-.directory-bar .constellation-link {
-    position: relative;
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    width: 112px;
-    min-height: 48px;
-    background-color: #080808;
-    color: #ffffff;
-}
-
-/* HAND-DRAWN HOME BORDER
-   Draws the white frame. Stroke-dasharray sets its uneven dash lengths. */
-.home-outline {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: #ffffff;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    pointer-events: none;
-}
-
-.home-loop {
-    stroke-width: 1.2;
-    stroke-dasharray: 4 3 2 3 5 4;
-    opacity: 0.78;
-}
-
-/* STEADY DASHED LINE
-   Hides the overlay used by the previous moving color trail. */
-.home-color-trail {
-    display: none;
-}
-
-/* TWINKLING CORNER STARS
-   Each star fades from soft white to its assigned color and back.
-   The delays give each corner its own turn in the six-second loop. */
-.home-sparks {
-    stroke-width: 1.55;
-}
-
-.home-sparks path {
-    animation: home-star-twinkle 6s ease-in-out infinite;
-}
-
-.home-sparks path:nth-child(1) {
-    --star-color: #f5ca62;
-}
-
-.home-sparks path:nth-child(2) {
-    --star-color: #82b8e0;
-    animation-delay: -4.5s;
-}
-
-.home-sparks path:nth-child(3) {
-    --star-color: #ed8278;
-    animation-delay: -3s;
-}
-
-.home-sparks path:nth-child(4) {
-    --star-color: #fff0cc;
-    animation-delay: -1.5s;
-}
-
-@keyframes home-star-twinkle {
-    0%,
-    24%,
-    100% {
-        stroke: #ffffff;
-        opacity: 0.75;
-    }
-
-    12% {
-        stroke: var(--star-color);
-        opacity: 1;
-    }
-}
-
-/* REDUCED MOTION
-   Keeps the stars steady for visitors who prefer less animation. */
-@media (prefers-reduced-motion: reduce) {
-    .home-sparks path {
-        animation: none;
-    }
-}
-
-/* HOVER AND KEYBOARD FOCUS
-   Underlines the other links on hover.
-   A white outline marks the link you reach with the Tab key. */
-.directory-bar a:hover:not([aria-current="page"]) {
-    text-decoration: underline;
-}
-
-.directory-bar a:focus-visible,
-.studio-logo-link:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 4px;
-}
-
-/* WHITE CONTENT PANEL
-   Top padding gives photos and text room to clear the Joker.
-   Min-height sets the panel's starting height. */
-.page-panel {
-    box-sizing: border-box;
-    min-height: 340px;
-    padding: clamp(20px, 4vw, 40px);
-    padding-top: calc(var(--logo-drop) + 12px);
-    background-color: #ffffff;
-    color: #151515;
-}
-
-/* SESSION PHOTO AND CAPTION
-   Keeps the photo in proportion and places a serif caption below it. */
-.session-photo {
-    max-width: 640px;
-    margin: 0 auto;
-}
-
-.session-photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.session-photo figcaption {
-    margin-top: 10px;
-    color: #444444;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 1rem;
-    line-height: 1.4;
-}
-
-/* SMALL SCREENS
-   Shrinks the Joker and gives the menu room to wrap beside it. */
-@media (max-width: 600px) {
-    .page-layout {
-        --logo-width: clamp(140px, 34vw, 185px);
-
-        width: calc(100% - 32px);
-        margin-top: 18px;
-    }
-
-    .directory-bar {
-        gap: 2px 4px;
-        margin-inline-start: calc(var(--logo-width) * -0.28);
-    }
-}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .studio-wordmark {
+        background-image: linear-gradient(
+            100deg, #ed8278 5%, #f6c963 30%, #a8cb88 52%, #82b8e0 72%, #c29be3 98%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
