@@ -11,6 +11,10 @@
          Loads the eyes favicon and the stylesheet from the site root. -->
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
     <link rel="stylesheet" href="/style.css">
+
+    <!-- RECORDINGS STYLES
+         Loads the cover grid and project page styles for this section. -->
+    <link rel="stylesheet" href="/recordings/portfolio.css">
 </head>
 <body>
     <!-- PAGE LAYOUT
@@ -56,10 +60,27 @@
             </nav>
         </header>
 
-        <!-- WHITE CONTENT PANEL
-             Album covers, credits, and project links will go here. -->
-        <main class="page-panel" aria-label="Recordings">
-            <!-- Recordings content goes here. -->
+        <!-- RECORDINGS PORTFOLIO
+             Add one figure per release. The shared stylesheet sizes the
+             covers and keeps the short credit directly under each one. -->
+        <main class="page-panel recordings-page">
+            <h1 class="portfolio-title">Recordings</h1>
+
+            <!-- COVER GRID
+                 The release-year class adds space and a rule above the covers.
+                 You can add a year heading here when you want to group releases. -->
+            <div class="release-year">
+                <div class="release-grid">
+                    <!-- HEAVENROCK
+                         The image path points to the file uploaded to GitHub. -->
+                    <figure style="margin: 0">
+                        <img class="release-cover"
+                             src="/images/album-covers/heavenrock.jpeg"
+                             alt="Heavenrock cover showing a figure on a beach beneath coastal cliffs">
+                        <figcaption class="release-credit">Production / Engineering</figcaption>
+                    </figure>
+                </div>
+            </div>
         </main>
     </div>
 </body>
