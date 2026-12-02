@@ -7,11 +7,9 @@
 }
 
 /* RELEASE YEARS
-   Separates each year with a little white space and a fine rule. */
+   Adds space between groups when releases are organized by year. */
 .release-year {
     margin-top: 1.75rem;
-    padding-top: 1rem;
-    border-top: 1px solid #dedbd6;
 }
 
 .release-year h2 {
@@ -66,7 +64,7 @@
 }
 
 /* ARTIST AND CREDIT LINES
-   Shows whose record it is and what you did, directly below each cover. */
+   Centers a small serif credit beneath each cover. */
 .release-artist,
 .release-credit,
 .project-artist {
@@ -77,6 +75,8 @@
 .release-credit {
     color: #4d4b47;
     font-family: "Times New Roman", Times, serif;
+    font-size: 0.8125rem;
+    text-align: center;
 }
 
 /* PROJECT PAGE
@@ -122,4 +122,3 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
-
