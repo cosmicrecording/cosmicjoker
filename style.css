@@ -70,15 +70,9 @@ body {
 }
 
 /* DIRECTORY LINKS
-   Every label gets the same height and side padding, even when selected.
-   Its text determines the width, so switching pages cannot shift the menu. */
+   Uses regular-weight Arial and warm white text against the sky. */
 .directory-bar a {
-    position: relative;
-    display: inline-grid;
-    place-items: center;
-    box-sizing: border-box;
-    min-height: 48px;
-    padding: 5px 16px;
+    padding: 5px 9px;
     color: #f7f3e8;
     font-size: 1rem;
     font-weight: 400;
@@ -87,9 +81,16 @@ body {
     text-underline-offset: 5px;
 }
 
-/* CURRENT LINK
-   Brightens the active label and covers the speckles behind its drawing. */
+/* CURRENT HOME LINK
+   Centers Home inside the hand-drawn frame. The black fill
+   keeps background speckles away from the lettering. */
 .directory-bar .constellation-link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 112px;
+    min-height: 48px;
     background-color: #080808;
     color: #ffffff;
 }
