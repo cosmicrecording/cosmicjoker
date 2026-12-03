@@ -70,8 +70,14 @@ body {
 }
 
 /* DIRECTORY LINKS
-   Uses regular-weight Arial and warm white text against the sky. */
+   Each label keeps its own width and the same padding when selected.
+   The shared minimum height keeps the menu and white panel steady. */
 .directory-bar a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-height: 48px;
     padding: 5px 9px;
     color: #f7f3e8;
     font-size: 1rem;
@@ -81,27 +87,24 @@ body {
     text-underline-offset: 5px;
 }
 
-/* CURRENT HOME LINK
-   Centers Home inside the hand-drawn frame. The black fill
-   keeps background speckles away from the lettering. */
+/* CURRENT PAGE LINK
+   Brightens the selected label and clears the speckles behind it. */
 .directory-bar .constellation-link {
-    position: relative;
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    width: 112px;
-    min-height: 48px;
     background-color: #080808;
     color: #ffffff;
 }
 
-/* HAND-DRAWN HOME BORDER
-   Draws the white frame. Stroke-dasharray sets its uneven dash lengths. */
+/* HAND-DRAWN OUTLINE
+   Centers the drawing over the word. The extra width gives the
+   stars room, and the outline sits over the menu without shifting it. */
 .home-outline {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 50%;
+    left: 50%;
+    width: calc(100% + 20px);
+    height: auto;
+    aspect-ratio: 112 / 48;
+    transform: translate(-50%, -50%);
     fill: none;
     stroke: #ffffff;
     stroke-linecap: round;
