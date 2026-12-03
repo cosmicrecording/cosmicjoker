@@ -70,7 +70,7 @@ body {
 }
 
 /* DIRECTORY LINKS
-   Each label keeps its own width and the same padding when selected.
+   Every link keeps the same spacing when selected.
    The shared minimum height keeps the menu and white panel steady. */
 .directory-bar a {
     position: relative;
@@ -94,17 +94,32 @@ body {
     color: #ffffff;
 }
 
+/* OUTLINE WIDTH BY LINK
+   A smaller number brings the sides closer together.
+   These values fit the four labels in the current menu. */
+.directory-bar a[href="/"],
+.directory-bar a[href="/about/"] {
+    --outline-scale: 0.73;
+}
+
+.directory-bar a[href="/recordings/"] {
+    --outline-scale: 1.07;
+}
+
+.directory-bar a[href="/equipment/"] {
+    --outline-scale: 1.03;
+}
+
 /* HAND-DRAWN OUTLINE
-   Centers the drawing over the word. The extra width gives the
-   stars room, and the outline sits over the menu without shifting it. */
+   Keeps the drawing 48px tall and changes only its width.
+   The outline sits over the link so it can't push the other links aside. */
 .home-outline {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: calc(100% + 20px);
-    height: auto;
-    aspect-ratio: 112 / 48;
-    transform: translate(-50%, -50%);
+    width: 112px;
+    height: 48px;
+    transform: translate(-50%, -50%) scaleX(var(--outline-scale, 1));
     fill: none;
     stroke: #ffffff;
     stroke-linecap: round;
@@ -112,6 +127,8 @@ body {
     pointer-events: none;
 }
 
+/* DASHED FRAME
+   Sets the thickness, dash pattern, and brightness of the drawn line. */
 .home-loop {
     stroke-width: 1.2;
     stroke-dasharray: 4 3 2 3 5 4;
