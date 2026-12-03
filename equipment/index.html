@@ -11,6 +11,32 @@
          Loads the eyes favicon and the stylesheet from the site root. -->
     <link rel="icon" type="image/png" href="/images/logos/cosmic-joker-favicon.png">
     <link rel="stylesheet" href="/style.css">
+
+    <!-- EQUIPMENT LIST STYLES
+         These rules only affect this page. Each group has a simple bold
+         heading and one line per item, with the list markers removed. -->
+    <style>
+        .equipment-list {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .gear-group + .gear-group {
+            margin-top: 1.5rem;
+        }
+
+        .gear-group h2 {
+            margin: 0 0 0.35rem;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .gear-group ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+    </style>
 </head>
 <body>
     <!-- PAGE LAYOUT
@@ -56,10 +82,96 @@
             </nav>
         </header>
 
-        <!-- WHITE CONTENT PANEL
-             Your gear list and close-up photos will go here. -->
-        <main class="page-panel" aria-label="Equipment">
-            <!-- Equipment content goes here. -->
+        <!-- EQUIPMENT LIST
+             Each section is one category. Add a new item by copying
+             an <li> line into the appropriate list. -->
+        <main class="page-panel equipment-list" aria-label="Equipment">
+            <section class="gear-group">
+                <h2>Microphones &amp; DIs</h2>
+                <ul role="list">
+                    <li>RCA 74-B</li>
+                    <li>Beyerdynamic M160 ×2</li>
+                    <li>Oktava MK-012-01</li>
+                    <li>Shure SM81 ×2</li>
+                    <li>Electro-Voice RE20</li>
+                    <li>Shure SM57 ×2</li>
+                    <li>Shure SM58</li>
+                    <li>Sennheiser MD 421 ×2</li>
+                    <li>Radial JDI</li>
+                </ul>
+            </section>
+
+            <section class="gear-group">
+                <h2>Preamps</h2>
+                <ul role="list">
+                    <li>API 512c ×2</li>
+                    <li>Sebatron VMP-4000e</li>
+                    <li>AEA TRP</li>
+                    <li>Mackie 1604-VLZ Pro</li>
+                </ul>
+            </section>
+
+            <section class="gear-group">
+                <h2>Outboard Effects</h2>
+                <ul role="list">
+                    <li>Yamaha E1010 Analog Delay</li>
+                    <li>Alesis Midiverb II</li>
+                    <li>Radial EXTC Stereo</li>
+                </ul>
+            </section>
+
+            <section class="gear-group">
+                <h2>Recording / Conversion</h2>
+                <ul role="list">
+                    <li>MOTU 16A</li>
+                    <li>Pro Tools</li>
+                    <li>Logic Pro</li>
+                </ul>
+            </section>
+
+            <section class="gear-group">
+                <h2>Monitoring</h2>
+                <ul role="list">
+                    <li>Yamaha NS-10M</li>
+                    <li>Hafler P3000</li>
+                    <li>Yamaha HS5</li>
+                </ul>
+            </section>
+
+            <section class="gear-group">
+                <h2>Guitars &amp; Basses</h2>
+                <ul role="list">
+                    <li>Fender American Stratocaster</li>
+                    <li>Fender American Telecaster</li>
+                    <li>Fender Vintera II Precision Bass</li>
+                    <li>Lyle Hummingbird</li>
+                </ul>
+            </section>
+
+            <section class="gear-group">
+                <h2>Amplifiers</h2>
+                <ul role="list">
+                    <li>Fender Princeton Reverb ’65 Reissue</li>
+                    <li>Fender Vibroverb 15″ Custom (modded 1974 Super Reverb)</li>
+                    <li>Fender Blues Junior III</li>
+                    <li>Acoustic B100C</li>
+                    <li>Kustom KBA16</li>
+                </ul>
+            </section>
+
+            <section class="gear-group">
+                <h2>Pedals</h2>
+                <ul role="list">
+                    <li>Analog Man ARDX20</li>
+                    <li>Analog Man Dual Bad Bob Boost</li>
+                    <li>Analog Man TS9 Silver Mod</li>
+                    <li>Chase Bliss Generation Loss MKII</li>
+                    <li>Death By Audio Echo Master</li>
+                    <li>Love Magnet Germanium Preamp</li>
+                    <li>MXR Phase 90 Script</li>
+                    <li>MXR Carbon Copy Delay</li>
+                </ul>
+            </section>
         </main>
     </div>
 </body>
