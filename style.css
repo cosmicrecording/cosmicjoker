@@ -111,14 +111,15 @@ body {
 }
 
 /* HAND-DRAWN OUTLINE
-   Keeps the drawing 48px tall and changes only its width.
-   The outline sits over the link so it can't push the other links aside. */
+   Keeps the frame 48px tall and adjusts its width.
+   The frame sits over the link so it can't push the other links aside. */
 .home-outline {
     position: absolute;
     top: 50%;
     left: 50%;
     width: 112px;
     height: 48px;
+    overflow: visible;
     transform: translate(-50%, -50%) scaleX(var(--outline-scale, 1));
     fill: none;
     stroke: #ffffff;
@@ -142,13 +143,17 @@ body {
 }
 
 /* TWINKLING CORNER STARS
-   Each star fades from soft white to its assigned color and back.
-   The delays give each corner its own turn in the six-second loop. */
+   Each star moves with its corner. The inverse scale keeps the star
+   itself the same width as the frame gets wider or narrower.
+   The animation fades each star from white to its assigned color. */
 .home-sparks {
     stroke-width: 1.55;
 }
 
 .home-sparks path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scaleX(calc(1 / var(--outline-scale, 1)));
     animation: home-star-twinkle 6s ease-in-out infinite;
 }
 
